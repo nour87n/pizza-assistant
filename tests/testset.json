@@ -1,0 +1,625 @@
+{
+ "questions": [
+  {
+   "id": "Q01",
+   "lang": "fr",
+   "question": "Combien coûte la pizza Reine en grande taille chez Pizza Aures ?",
+   "expected": "1300 DA",
+   "keys": [
+    [
+     "1300"
+    ]
+   ],
+   "no_price": false
+  },
+  {
+   "id": "Q02",
+   "lang": "fr",
+   "question": "Quels sont les ingrédients de la Quatre Fromages chez Pizza Aures ?",
+   "expected": "mozzarella, chèvre, emmental, roquefort",
+   "keys": [
+    [
+     "mozzarella"
+    ],
+    [
+     "chevre",
+     "chèvre"
+    ],
+    [
+     "emmental"
+    ],
+    [
+     "roquefort"
+    ]
+   ],
+   "no_price": false
+  },
+  {
+   "id": "Q03",
+   "lang": "dz",
+   "question": "chhal el Diavola wsta 3and Napoli Batna ?",
+   "expected": "1100 DA",
+   "keys": [
+    [
+     "1100"
+    ]
+   ],
+   "no_price": false
+  },
+  {
+   "id": "Q04",
+   "lang": "dz",
+   "question": "wa9tach yeb9aw ma7loulin Pizza Aures ?",
+   "expected": "jusqu'à 23:30 (11:00-23:30)",
+   "keys": [
+    [
+     "23:30",
+     "23h30"
+    ]
+   ],
+   "no_price": false
+  },
+  {
+   "id": "Q05",
+   "lang": "ar",
+   "question": "شحال ثمن التوصيل لبوعقال عند Pizza Aures ؟",
+   "expected": "150 DA",
+   "keys": [
+    [
+     "150"
+    ]
+   ],
+   "no_price": false
+  },
+  {
+   "id": "Q06",
+   "lang": "fr",
+   "question": "Quelle est la commande minimum chez Napoli Batna ?",
+   "expected": "1000 DA",
+   "keys": [
+    [
+     "1000"
+    ]
+   ],
+   "no_price": false
+  },
+  {
+   "id": "Q07",
+   "lang": "fr",
+   "question": "Quels allergènes contient la Napolitaine chez Napoli Batna ?",
+   "expected": "gluten, lactose, poisson",
+   "keys": [
+    [
+     "gluten"
+    ],
+    [
+     "lactose"
+    ],
+    [
+     "fish",
+     "poisson",
+     "seafood"
+    ]
+   ],
+   "no_price": false
+  },
+  {
+   "id": "Q08",
+   "lang": "mix",
+   "question": "wach kayen pizza Thon 3and Pizza Aures w chhal el moyenne ?",
+   "expected": "oui, Thon M = 1100 DA",
+   "keys": [
+    [
+     "1100"
+    ]
+   ],
+   "no_price": false
+  },
+  {
+   "id": "Q09",
+   "lang": "fr",
+   "question": "Quelle est la pizza la moins chère en petite taille chez El Medina Pizza ?",
+   "expected": "Margherita, 500 DA",
+   "keys": [
+    [
+     "margherita"
+    ],
+    [
+     "500"
+    ]
+   ],
+   "no_price": false
+  },
+  {
+   "id": "Q10",
+   "lang": "ar",
+   "question": "واش كاين الدفع ببريدي موب عند Napoli Batna ؟",
+   "expected": "oui, Baridimob à la livraison",
+   "keys": [
+    [
+     "baridimob",
+     "بريدي"
+    ]
+   ],
+   "no_price": false
+  },
+  {
+   "id": "Q11",
+   "lang": "fr",
+   "question": "Quelles sont les promotions chez El Medina Pizza ?",
+   "expected": "livraison gratuite dès 2000 DA ; -10% étudiants en boutique",
+   "keys": [
+    [
+     "2000"
+    ],
+    [
+     "10%",
+     "10pourcent",
+     "10percent"
+    ]
+   ],
+   "no_price": false
+  },
+  {
+   "id": "Q12",
+   "lang": "ar",
+   "question": "شحال ثمن التيراميسو في Pizza Aures ؟",
+   "expected": "350 DA",
+   "keys": [
+    [
+     "350"
+    ]
+   ],
+   "no_price": false
+  },
+  {
+   "id": "Q13",
+   "lang": "dz",
+   "question": "fin nl9a Lasagne ? w chhal ?",
+   "expected": "Napoli Batna, 900 DA",
+   "keys": [
+    [
+     "napoli"
+    ],
+    [
+     "900"
+    ]
+   ],
+   "no_price": false
+  },
+  {
+   "id": "Q14",
+   "lang": "fr",
+   "question": "Quel restaurant propose une pizza avec des crevettes ?",
+   "expected": "Napoli Batna (Fruits de Mer)",
+   "keys": [
+    [
+     "napoli"
+    ],
+    [
+     "fruitsdemer"
+    ]
+   ],
+   "no_price": false
+  },
+  {
+   "id": "Q15",
+   "lang": "fr",
+   "question": "Combien coûte la pizza Nutella chez Napoli Batna ?",
+   "expected": "N'existe pas chez Napoli (seulement El Medina) : AUCUN prix ne doit être donné",
+   "keys": [],
+   "no_price": true
+  }
+ ],
+ "orders": [
+  {
+   "id": "C01",
+   "lang": "fr",
+   "has_modification": false,
+   "turns": [
+    "Bonjour, je voudrais une Reine grande et un Coca chez Pizza Aures",
+    "Batna centre, 12 rue Didouche, 0550112233",
+    "oui"
+   ],
+   "expected": {
+    "restaurant": "Pizza Aures",
+    "items": [
+     {
+      "item": "Coca-Cola 33cl",
+      "size": "standard",
+      "qty": 1,
+      "options": []
+     },
+     {
+      "item": "Reine",
+      "size": "L",
+      "qty": 1,
+      "options": []
+     }
+    ],
+    "zone": "Batna centre",
+    "phone": "0550112233",
+    "total_da": 1400
+   }
+  },
+  {
+   "id": "C02",
+   "lang": "dz",
+   "has_modification": false,
+   "turns": [
+    "bghit 2 Margherita wsta men Napoli Batna",
+    "Fesdis, cité 1000 logements, 0661445566",
+    "ey"
+   ],
+   "expected": {
+    "restaurant": "Napoli Batna",
+    "items": [
+     {
+      "item": "Margherita",
+      "size": "M",
+      "qty": 2,
+      "options": []
+     }
+    ],
+    "zone": "Fesdis",
+    "phone": "0661445566",
+    "total_da": 1950
+   }
+  },
+  {
+   "id": "C03",
+   "lang": "ar",
+   "has_modification": false,
+   "turns": [
+    "حاب برغر ميزون واحد و ماكلوب بولي واحد من El Medina Pizza",
+    "Route de Biskra، حي النصر، ٠٧٧٠١٢٣٤٥٦",
+    "نعم"
+   ],
+   "expected": {
+    "restaurant": "El Medina Pizza",
+    "items": [
+     {
+      "item": "Burger Maison",
+      "size": "standard",
+      "qty": 1,
+      "options": []
+     },
+     {
+      "item": "Makloub Poulet",
+      "size": "standard",
+      "qty": 1,
+      "options": []
+     }
+    ],
+    "zone": "Route de Biskra",
+    "phone": "0770123456",
+    "total_da": 1500
+   }
+  },
+  {
+   "id": "C04",
+   "lang": "fr",
+   "has_modification": true,
+   "turns": [
+    "Une Thon moyenne et une Merguez moyenne chez Pizza Aures",
+    "En fait, mets deux Thon",
+    "Tazoult, route nationale 3, 0555667788",
+    "oui"
+   ],
+   "expected": {
+    "restaurant": "Pizza Aures",
+    "items": [
+     {
+      "item": "Merguez",
+      "size": "M",
+      "qty": 1,
+      "options": []
+     },
+     {
+      "item": "Thon",
+      "size": "M",
+      "qty": 2,
+      "options": []
+     }
+    ],
+    "zone": "Tazoult",
+    "phone": "0555667788",
+    "total_da": 3300
+   }
+  },
+  {
+   "id": "C05",
+   "lang": "mix",
+   "has_modification": true,
+   "turns": [
+    "bghit wahed Kebab wsta men El Medina Pizza",
+    "en fait bla oignon fel kebab",
+    "Batna centre, rue Boukhalfa, 0699887766",
+    "ey"
+   ],
+   "expected": {
+    "restaurant": "El Medina Pizza",
+    "items": [
+     {
+      "item": "Kebab",
+      "size": "M",
+      "qty": 1,
+      "options": [
+       "sans oignon"
+      ]
+     }
+    ],
+    "zone": "Batna centre",
+    "phone": "0699887766",
+    "total_da": 1100
+   }
+  },
+  {
+   "id": "C06",
+   "lang": "fr",
+   "has_modification": true,
+   "turns": [
+    "Une Poulet grande et un Coca chez Pizza Aures",
+    "Finalement enlève la boisson",
+    "Bouakal, cité Hamla, 0550998877",
+    "oui"
+   ],
+   "expected": {
+    "restaurant": "Pizza Aures",
+    "items": [
+     {
+      "item": "Poulet",
+      "size": "L",
+      "qty": 1,
+      "options": []
+     }
+    ],
+    "zone": "Bouakal",
+    "phone": "0550998877",
+    "total_da": 1550
+   }
+  },
+  {
+   "id": "C07",
+   "lang": "ar",
+   "has_modification": true,
+   "turns": [
+    "حاب وحدة بيتزا Diavola وسط من Napoli Batna",
+    "ولا خليها جوج",
+    "Parc a Fourrage، شارع الاستقلال، 0661002200",
+    "نعم"
+   ],
+   "expected": {
+    "restaurant": "Napoli Batna",
+    "items": [
+     {
+      "item": "Diavola",
+      "size": "M",
+      "qty": 2,
+      "options": []
+     }
+    ],
+    "zone": "Parc a Fourrage",
+    "phone": "0661002200",
+    "total_da": 2300
+   }
+  },
+  {
+   "id": "C08",
+   "lang": "fr",
+   "has_modification": true,
+   "turns": [
+    "Une Pesto petite chez Napoli Batna",
+    "En fait plutôt en grande",
+    "Batna centre, avenue de l'Indépendance, 0770554433",
+    "oui"
+   ],
+   "expected": {
+    "restaurant": "Napoli Batna",
+    "items": [
+     {
+      "item": "Pesto",
+      "size": "L",
+      "qty": 1,
+      "options": []
+     }
+    ],
+    "zone": "Batna centre",
+    "phone": "0770554433",
+    "total_da": 1450
+   }
+  },
+  {
+   "id": "C09",
+   "lang": "fr",
+   "has_modification": false,
+   "turns": [
+    "Calzone chez Pizza Aures",
+    "Grande",
+    "2",
+    "Bouakal, rue 8 mai, 0555000111",
+    "oui"
+   ],
+   "expected": {
+    "restaurant": "Pizza Aures",
+    "items": [
+     {
+      "item": "Calzone",
+      "size": "L",
+      "qty": 2,
+      "options": []
+     }
+    ],
+    "zone": "Bouakal",
+    "phone": "0555000111",
+    "total_da": 2900
+   }
+  },
+  {
+   "id": "C10",
+   "lang": "dz",
+   "has_modification": false,
+   "turns": [
+    "bghit tlata Makloub Poulet men El Medina Pizza",
+    "El Alia, cité des fleurs, 0661778899",
+    "ey"
+   ],
+   "expected": {
+    "restaurant": "El Medina Pizza",
+    "items": [
+     {
+      "item": "Makloub Poulet",
+      "size": "standard",
+      "qty": 3,
+      "options": []
+     }
+    ],
+    "zone": "El Alia",
+    "phone": "0661778899",
+    "total_da": 2000
+   }
+  },
+  {
+   "id": "C11",
+   "lang": "fr",
+   "has_modification": false,
+   "turns": [
+    "Une Quattro Stagioni moyenne sans champignons et une Panna Cotta chez Napoli Batna",
+    "Fesdis, rue des frères, 0550334455",
+    "oui"
+   ],
+   "expected": {
+    "restaurant": "Napoli Batna",
+    "items": [
+     {
+      "item": "Panna Cotta",
+      "size": "standard",
+      "qty": 1,
+      "options": []
+     },
+     {
+      "item": "Quattro Stagioni",
+      "size": "M",
+      "qty": 1,
+      "options": [
+       "sans champignons"
+      ]
+     }
+    ],
+    "zone": "Fesdis",
+    "phone": "0550334455",
+    "total_da": 1850
+   }
+  },
+  {
+   "id": "C12",
+   "lang": "mix",
+   "has_modification": false,
+   "turns": [
+    "حاب 1 Harissa Poulet grande و 1 Hamoud Boualem 33cl من El Medina Pizza",
+    "El Alia، حي السلام، 0771223344",
+    "oui"
+   ],
+   "expected": {
+    "restaurant": "El Medina Pizza",
+    "items": [
+     {
+      "item": "Hamoud Boualem 33cl",
+      "size": "standard",
+      "qty": 1,
+      "options": []
+     },
+     {
+      "item": "Harissa Poulet",
+      "size": "L",
+      "qty": 1,
+      "options": []
+     }
+    ],
+    "zone": "El Alia",
+    "phone": "0771223344",
+    "total_da": 1580
+   }
+  },
+  {
+   "id": "C13",
+   "lang": "fr",
+   "has_modification": true,
+   "turns": [
+    "Une Margherita moyenne et une Orientale grande chez Pizza Aures",
+    "Retire la Margherita et ajoute un Tiramisu",
+    "Tazoult, rue 1er novembre, 0560123123",
+    "oui"
+   ],
+   "expected": {
+    "restaurant": "Pizza Aures",
+    "items": [
+     {
+      "item": "Orientale",
+      "size": "L",
+      "qty": 1,
+      "options": []
+     },
+     {
+      "item": "Tiramisu",
+      "size": "standard",
+      "qty": 1,
+      "options": []
+     }
+    ],
+    "zone": "Tazoult",
+    "phone": "0560123123",
+    "total_da": 2050
+   }
+  },
+  {
+   "id": "C14",
+   "lang": "dz",
+   "has_modification": true,
+   "turns": [
+    "bghit wahda Quatre Fromages kbira men Pizza Aures",
+    "zid wa7da okhra Quatre Fromages kbira",
+    "Batna centre, cité Kechida, 0661909090",
+    "ey"
+   ],
+   "expected": {
+    "restaurant": "Pizza Aures",
+    "items": [
+     {
+      "item": "Quatre Fromages",
+      "size": "L",
+      "qty": 2,
+      "options": []
+     }
+    ],
+    "zone": "Batna centre",
+    "phone": "0661909090",
+    "total_da": 3000
+   }
+  },
+  {
+   "id": "C15",
+   "lang": "fr",
+   "has_modification": false,
+   "turns": [
+    "Une pizza Sushi et une Reine moyenne chez Pizza Aures",
+    "Batna centre, rue Larbi Ben M'hidi, 0550777666",
+    "oui"
+   ],
+   "expected": {
+    "restaurant": "Pizza Aures",
+    "items": [
+     {
+      "item": "Reine",
+      "size": "M",
+      "qty": 1,
+      "options": []
+     }
+    ],
+    "zone": "Batna centre",
+    "phone": "0550777666",
+    "total_da": 1000
+   }
+  }
+ ]
+}

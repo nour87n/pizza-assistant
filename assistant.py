@@ -1,5 +1,6 @@
 """Pipeline per turn:  user msg -> (retrieve | full menu) -> LLM returns a JSON ACTION -> Python validates, applies, prices -> reply.
 The LLM never writes the basket, the total or the confirmation: Python does."""
+import os
 import json, re, datetime
 from pydantic import ValidationError
 from menus import full_menu_text, allowed_numbers, RESTAURANTS
@@ -81,6 +82,12 @@ class Assistant:
         except (ValidationError, KeyError): self.confirming = False; return t(self.lang, "invalid_order")
         tk["time"] = datetime.datetime.now().isoformat(timespec="seconds"); self.saved.append(tk)
         if self.persist: open("orders.jsonl", "a", encoding="utf-8").write(json.dumps(tk, ensure_ascii=False) + "\n")
+        if self.persist and os.getenv("GOOGLE_SHEET_ID"):
+            try:
+                from sheets import save_order
+                save_order(tk)
+            except Exception as e:
+                print("Google Sheets error:", e)
         self.reset(); return t(self.lang, "confirmed")
 
     def recap(self):

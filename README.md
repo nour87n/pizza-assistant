@@ -11,7 +11,7 @@ Hybrid design: **LLM understands** (JSON action) · **Python decides** (validati
 
 ## AI-assistance declaration
 
-Code written with help of an AI assistant (Claude); all members can explain every file.
+Code written with help of an AI assistant (Claude)
 
 ## Files
 

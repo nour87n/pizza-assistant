@@ -1,0 +1,56 @@
+[
+  {
+    "mode": "rag",
+    "q_ok": 11,
+    "o_ok": 13,
+    "invented_raw": 0,
+    "invented_shipped": 8,
+    "fails": [
+      {
+        "id": "Q01",
+        "input": "Combien coûte la pizza Reine en grande taille chez Pizza Aures ?",
+        "expected": "1300 DA",
+        "got": "Je ne trouve pas de pizza nommée \"Reine\" dans le menu de Pizza Aures. Les pizzas disponibles sont : Margherita, Orientale, Quatre Fromages, Calzone, Vegetarienne et Poulet.",
+        "retrieved": "[Pizza Aures] INFO: opening hours 11:00-23:30, every day. Delivery zones and fees: Batna centre=0 DA, Bouakal=150 DA, Tazoult=300 DA. Promotions: Free delivery for orders of 2500 DA or more. No other promotion at the moment. Minimum order 800 DA. Payment on delivery in cash only. Delivery time 30-45 min. Halal meat. Vegetarian options available.\n[Pizza Aures] Margherita (pizza): ingredients: tomat"
+      },
+      {
+        "id": "Q07",
+        "input": "Quels allergènes contient la Napolitaine chez Napoli Batna ?",
+        "expected": "gluten, lactose, poisson",
+        "got": "Je ne trouve pas de pizza « Napolitaine » sur notre menu. Nos pizzas disponibles : Burrata (allergènes : gluten, lactose). Souhaitez-vous autre chose ?",
+        "retrieved": "[Napoli Batna] INFO: opening hours 12:00-23:00, closed on Friday noon. Delivery zones and fees: Batna centre=0 DA, Parc a Fourrage=100 DA, Fesdis=250 DA. Promotions: Free delivery for orders of 3000 DA or more. No other promotion at the moment. Minimum order 1000 DA. Payment cash or Baridimob on delivery. Delivery time 25-40 min. Pork-free kitchen. Gluten-free dough NOT available.\n[Napoli Batna] O"
+      },
+      {
+        "id": "Q12",
+        "input": "شحال ثمن التيراميسو في Pizza Aures ؟",
+        "expected": "350 DA",
+        "got": "ما نعرفش ثمن التيراميسو",
+        "retrieved": "[Pizza Aures] INFO: opening hours 11:00-23:30, every day. Delivery zones and fees: Batna centre=0 DA, Bouakal=150 DA, Tazoult=300 DA. Promotions: Free delivery for orders of 2500 DA or more. No other promotion at the moment. Minimum order 800 DA. Payment on delivery in cash only. Delivery time 30-45 min. Halal meat. Vegetarian options available.\n[Pizza Aures] Orientale (pizza): ingredients: tomate"
+      },
+      {
+        "id": "Q14",
+        "input": "Quel restaurant propose une pizza avec des crevettes ?",
+        "expected": "Napoli Batna (Fruits de Mer)",
+        "got": "Désolé, aucun de nos restaurants ne propose de pizza avec des crevettes.",
+        "retrieved": "[El Medina Pizza] Margherita (pizza): ingredients: tomate, mozzarella; prices: S=500 DA, M=700 DA, L=900 DA; allergens: gluten, lactose.\n[El Medina Pizza] Fromagere (pizza): ingredients: mozzarella, emmental, gouda, chevre; prices: S=800 DA, M=1050 DA, L=1350 DA; allergens: gluten, lactose.\n[Pizza Aures] Orientale (pizza): ingredients: tomate, mozzarella, merguez, oeuf, olives; prices: S=850 DA, M"
+      },
+      {
+        "id": "C03",
+        "input": "حاب برغر ميزون واحد و ماكلوب بولي واحد من El Medina Pizza / Route de Biskra، حي النصر، ٠٧٧٠١٢٣٤٥٦ / نعم",
+        "expected": "{\"restaurant\": \"El Medina Pizza\", \"items\": [{\"item\": \"Burger Maison\", \"size\": \"standard\", \"qty\": 1, \"options\": []}, {\"item\": \"Makloub Poulet\", \"size\": \"standard\", \"qty\": 1, \"options\": []}], \"zone\": \"Route de Biskra\", \"phone\": \"0770123456\", \"total_da\": 1500}",
+        "got": "NO CONFIRMED ORDER",
+        "retrieved": "U: حاب برغر ميزون واحد و ماكلوب بولي واحد من El Medina Pizza\nA: « برغر ميزون » ما كاينش في قائمة El Medina Pizza.\n« ماكلوب بولي » ما كاينش في قائمة El Medina Pizza.\nواش حاب تطلب؟\n\nU: Route de Biskra، حي النصر، ٠٧٧٠١٢٣٤٥٦\nA: \n\nU: نعم\nA: واش حاب تطلب؟"
+      },
+      {
+        "id": "C10",
+        "input": "bghit tlata Makloub Poulet men El Medina Pizza / El Alia, cité des fleurs, 0661778899 / ey",
+        "expected": "{\"restaurant\": \"El Medina Pizza\", \"items\": [{\"item\": \"Makloub Poulet\", \"size\": \"standard\", \"qty\": 3, \"options\": []}], \"zone\": \"El Alia\", \"phone\": \"0661778899\", \"total_da\": 2000}",
+        "got": "NO CONFIRMED ORDER",
+        "retrieved": "U: bghit tlata Makloub Poulet men El Medina Pizza\nA: Wach theb tcommandi ?\n\nU: El Alia, cité des fleurs, 0661778899\nA: Wakha, sejjelna: El Alia, cité des fleurs, 0661778899. Ama Makloub Poulet ma kayench f menu ta3 El Medina Pizza. 3andna: Margherita, Vegetale, Medina Speciale, Cheese Burger, Fromagere, Thon Oignon, Harissa Poulet, w boissons. Wach bghiti wahda menhom?\n\nU: ey\nA: Wach menhom? Margherita, Vegetale, Medina Speciale, Cheese Burger, Fromagere, Thon Oignon wla Harissa Poulet? Goli liya ch7al men wahda w chnou l'9adha (sghira, wsta, kbira)."
+      }
+    ],
+    "answer_accuracy": "11/15 = 73%",
+    "exact_orders": "13/15 = 87%",
+    "seconds": 1447
+  }
+]

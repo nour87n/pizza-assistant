@@ -1,0 +1,138 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.5cm,top=1.3cm,bottom=1.3cm]{geometry}
+\usepackage{lmodern,booktabs,array,tabularx,enumitem,tikz,titlesec}
+\usepackage[table]{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\definecolor{acc}{HTML}{C2410C}
+\definecolor{soft}{HTML}{FFF3E6}
+\newcommand{\tbd}[1]{\textcolor{red}{\textbf{[#1]}}} % RED = to fill in later, delete the red when done
+\setlist{nosep,leftmargin=*}
+\setlength{\parindent}{0pt}\setlength{\parskip}{2pt}
+\renewcommand{\arraystretch}{1.12}
+\titleformat{\section}{\large\bfseries\color{acc}}{\thesection.}{0.4em}{}[{\color{acc}\titlerule[0.6pt]}]
+\titlespacing*{\section}{0pt}{7pt}{3pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\newcommand{\tabstyle}{\small\rowcolors{2}{soft}{white}}
+
+\begin{document}
+\pagestyle{empty}
+
+\begin{minipage}{0.72\textwidth}
+{\LARGE\bfseries\color{acc} Pizza Ordering Assistant for Batna}\\[1pt]
+{\large Results sheet --- Generative AI mini-project, Project 1}
+\end{minipage}\hfill
+\begin{minipage}{0.26\textwidth}\raggedleft\small
+Universit\'e de Batna 2\\ Group: \tbd{names}\\ Repo: \tbd{GitHub link}
+\end{minipage}
+
+%------------------------------------------------------------
+\section{Goal and data}
+\textbf{Goal.} A text assistant that answers questions about pizzeria menus and takes a full order in French, darja (arabizi or Arabic script) or a mix. The result is a validated JSON ticket with an exact total computed by Python.\\
+\textbf{Corpus.} 3 fictional restaurants, 15 items each (sizes, prices in DA, ingredients), plus hours, delivery zones and fees, promotions and an FAQ. Allergens are derived from ingredients by rules.\\
+\textbf{Test set.} 30 cases written \emph{before} the evaluation: 15 menu questions with the expected answer and 15 scripted orders with the expected ticket (7 contain a modification). Languages: French, arabizi, Arabic script, mixed.
+
+%------------------------------------------------------------
+\section{Architecture}
+Main idea: \textbf{the LLM understands, Python decides.} The LLM only returns a small JSON ``action''. It never writes the basket, the total or the confirmation.
+
+\begin{center}
+\begin{tikzpicture}[node distance=3mm, every node/.style={draw,rounded corners,align=center,font=\scriptsize,minimum height=9.5mm,minimum width=25.5mm,fill=white},>=Stealth]
+\node (a) {Customer\\message};
+\node (b) [right=of a] {1. Language\\detection\\(rules)};
+\node (c) [right=of b] {2. Context:\\RAG chunks\\\emph{or} full menu};
+\node (d) [right=of c,fill=blue!12] {3. LLM (Groq)\\returns a\\JSON action};
+\node (e) [right=of d,fill=green!14] {4. Python:\\validate, basket,\\total, missing info};
+\node (f) [right=of e] {5. Reply +\\recap +\\confirmation};
+\foreach \x/\y in {a/b,b/c,c/d,d/e,e/f} \draw[->] (\x)--(\y);
+\end{tikzpicture}
+\end{center}
+
+Blue = the LLM only reads and proposes. Green = Python checks, applies and computes. Then the validated ticket is saved in \texttt{orders.jsonl} and in Google Sheets (bonus). A free-text answer is checked by the \emph{price guard}: every price must exist in the corpus, otherwise the answer is replaced.
+
+%------------------------------------------------------------
+\section{How each required feature is done}
+\tabstyle
+\begin{tabularx}{\textwidth}{@{}c>{\bfseries\raggedright\arraybackslash}p{3.6cm}Y@{}}
+\toprule
+\rowcolor{acc!22}\textbf{\#} & \textbf{Requirement} & \textbf{Our implementation} \\ \midrule
+1 & RAG question answering & Multilingual embeddings, top-6 chunks: one chunk per item and one INFO chunk per restaurant (hours, delivery, promotions). \\
+2 & Multi-turn ordering & Python slot filling: restaurant, size, quantity, zone, address, phone. The next missing field becomes the next question. \\
+3 & Modifications & The LLM proposes operations (add, remove, set\_qty, set\_size, set\_options); Python applies them to the basket. \\
+4 & Validated JSON basket & Pydantic \texttt{Line} and \texttt{Ticket} schemas. An item or ingredient not on the menu is refused. \\
+5 & Total by Python & Sub-total + delivery fee (free above a threshold) in \texttt{order.py}. \\
+6 & Recap + confirmation & Recap shown; only a clear yes/no, checked by rules, confirms. \\
+7 & French / darja / mix & Rule-based language detection, replies in the same language and script, small arabizi lexicon for search. \\ \bottomrule
+\end{tabularx}
+
+%------------------------------------------------------------
+\section{Technical choices and why}
+\tabstyle
+\begin{tabularx}{\textwidth}{@{}>{\bfseries\raggedright\arraybackslash}p{4.6cm}Y@{}}
+\toprule
+\rowcolor{acc!22}\textbf{Choice} & \textbf{Justification} \\ \midrule
+Groq API, \tbd{model 1} (and \tbd{model 2}) & Free, fast, JSON mode. The second model is for the bonus comparison. \\
+LLM returns a JSON action & Easy to check. A wrong LLM output cannot corrupt the basket. \\
+MiniLM multilingual embeddings, cosine in numpy & Handles French and Arabic, no vector database, easy to explain. \\
+Restaurant filter + INFO chunk & If the customer names a restaurant we search only it. Fixed an arabizi failure on opening hours. \\
+Rules for language and confirmation & Predictable and testable; the LLM cannot ``confirm'' by mistake. \\
+Gradio interface & Fast to build; receipt view and a panel showing what the LLM received. \\ \bottomrule
+\end{tabularx}
+
+%------------------------------------------------------------
+\newpage
+\section{Measurements (on the 30-case test set)}
+\textbf{Table 1 --- The three mandatory measures.} Exact order = same restaurant, items, sizes, quantities, options (we also check zone, phone and total, which is stricter than the handout). ``Raw'' = prices the LLM tried to invent; ``shipped'' = prices the customer really saw after the guard (target 0).
+
+\tabstyle
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}lCCCC@{}}
+\toprule
+\rowcolor{acc!22}\textbf{Setup} & \textbf{Answer accuracy (/15)} & \textbf{Exact orders (/15)} & \textbf{Invented prices, raw} & \textbf{Invented prices, shipped} \\ \midrule
+\tbd{model 1} + RAG & \tbd{x} & \tbd{x} & \tbd{x} & \tbd{x} \\
+\tbd{model 1} + full menu & \tbd{x} & \tbd{x} & \tbd{x} & \tbd{x} \\
+\tbd{model 2} + RAG & \tbd{x} & \tbd{x} & \tbd{x} & \tbd{x} \\
+\tbd{model 2} + full menu & \tbd{x} & \tbd{x} & \tbd{x} & \tbd{x} \\ \bottomrule
+\end{tabularx}
+
+\vspace{4pt}
+\textbf{Table 2 --- What does RAG buy compared with the menu pasted in the prompt?} (same model, same test set)
+
+\tabstyle
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}lCCC@{}}
+\toprule
+\rowcolor{acc!22} & \textbf{RAG} & \textbf{Full menu pasted} & \textbf{Better} \\ \midrule
+Answer accuracy (/15) & \tbd{x} & \tbd{x} & \tbd{rag/full/tie} \\
+Exact orders (/15) & \tbd{x} & \tbd{x} & \tbd{rag/full/tie} \\
+Average prompt tokens & \tbd{x} & about 1\,900 & \tbd{rag/full} \\
+Average time per answer (s) & \tbd{x} & \tbd{x} & \tbd{rag/full} \\ \bottomrule
+\end{tabularx}
+
+\textbf{Conclusion.} \tbd{2--3 sentences: which mode won, by how much, and why. If pasting the menus wins, say it clearly (3 menus are only about 1\,900 tokens). Say when RAG would become necessary.}
+
+%------------------------------------------------------------
+\section{Three failures analysed}
+\tabstyle
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}cYYY@{}}
+\toprule
+\rowcolor{acc!22}\textbf{ID} & \textbf{What happened} & \textbf{Why (cause)} & \textbf{Fix or limit} \\ \midrule
+\tbd{id} & \tbd{expected vs got} & \tbd{cause} & \tbd{fix} \\
+\tbd{id} & \tbd{expected vs got} & \tbd{cause} & \tbd{fix} \\
+\tbd{id} & \tbd{expected vs got} & \tbd{cause} & \tbd{fix} \\ \bottomrule
+\end{tabularx}
+
+%------------------------------------------------------------
+\section{Limits}
+\begin{itemize}
+\item Small fictional corpus (3 restaurants, 15 items): results may change on a real, large menu.
+\item Darja understanding depends on the LLM. Our arabizi lexicon covers few words, so other spellings can fail in RAG mode.
+\item Fixed replies are templates written by us; menu item names stay in French.
+\item Promotions are information, plus free delivery above a threshold; no percentage discount in the total.
+\item The price guard cannot catch a wrong price that equals another real price.
+\item Only 30 test cases: one case is about 3 points, so small differences are not reliable. The free Groq tier also has rate limits.
+\item \tbd{limits found from our own results}
+\end{itemize}
+
+\end{document}

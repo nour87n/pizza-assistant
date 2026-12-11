@@ -52,5 +52,24 @@
     "answer_accuracy": "11/15 = 73%",
     "exact_orders": "13/15 = 87%",
     "seconds": 1447
+  },
+  {
+    "mode": "full",
+    "q_ok": 15,
+    "o_ok": 14,
+    "invented_raw": 0,
+    "invented_shipped": 8,
+    "fails": [
+      {
+        "id": "C15",
+        "input": "Une pizza Sushi et une Reine moyenne chez Pizza Aures / Batna centre, rue Larbi Ben M'hidi, 0550777666 / oui",
+        "expected": "{\"restaurant\": \"Pizza Aures\", \"items\": [{\"item\": \"Reine\", \"size\": \"M\", \"qty\": 1, \"options\": []}], \"zone\": \"Batna centre\", \"phone\": \"0550777666\", \"total_da\": 1000}",
+        "got": "NO CONFIRMED ORDER",
+        "retrieved": "U: Une pizza Sushi et une Reine moyenne chez Pizza Aures\nA: Combien de : Reine ?\n\nU: Batna centre, rue Larbi Ben M'hidi, 0550777666\nA: Combien de : Reine ?\n\nU: oui\nA: Combien de : Reine ?"
+      }
+    ],
+    "answer_accuracy": "15/15 = 100%",
+    "exact_orders": "14/15 = 93%",
+    "seconds": 1595
   }
 ]

@@ -38,6 +38,8 @@ def find_item(o, name):
     items = RESTAURANTS[o.restaurant]["items"]; n = _close(name, [i["name"] for i in items])
     return next((i for i in items if i["name"] == n), None)
 
+OPS = {"add", "remove", "set_qty", "set_size", "set_options"}
+
 def apply(o: Order, d: dict) -> list:
     """Apply LLM-PROPOSED operations after VALIDATION. Returns (code, arg) notes for anything refused."""
     notes = []
@@ -46,6 +48,9 @@ def apply(o: Order, d: dict) -> list:
     elif r and r != o.restaurant and o.lines: notes.append(("one_restaurant", o.restaurant))
     for op in d.get("ops") or []:
         if not o.restaurant: notes.append(("choose_restaurant", None)); break
+        kind = op.get("op")
+        if kind not in OPS:
+            notes.append(("bad_op", kind)); continue
         it = find_item(o, op.get("item"))
         if not it: notes.append(("not_on_menu", (op.get("item"), o.restaurant))); continue          # item absent from menu => refused
         sizes = it["prices"]; sz = op.get("size")
@@ -56,7 +61,7 @@ def apply(o: Order, d: dict) -> list:
             c = _close(x, it["ingredients"], 0.7)
             if c: opts.append(f"sans {c}")
             else: notes.append(("no_ingredient", (x, it["name"])))
-        opts = sorted(set(opts)); kind = op.get("op")
+        opts = sorted(set(opts))
         same = [l for l in o.lines if l.item == it["name"] and (sz is None or l.size == sz)]
         try:
             if kind == "add":

@@ -26,3 +26,11 @@ A: Wakha, sejjelna: El Alia, cité des fleurs, 0661778899. Ama Makloub Poulet ma
 
 U: ey
 A: Wach menhom? Margherita, Vegetale, Medina Speciale, Cheese Burger, Fromagere, Thon Oignon wla Harissa Poulet? Goli liya ch7al men wahda w chnou l'9adha (sghira, wsta, kbira)."
+full,C15,"Une pizza Sushi et une Reine moyenne chez Pizza Aures / Batna centre, rue Larbi Ben M'hidi, 0550777666 / oui","{""restaurant"": ""Pizza Aures"", ""items"": [{""item"": ""Reine"", ""size"": ""M"", ""qty"": 1, ""options"": []}], ""zone"": ""Batna centre"", ""phone"": ""0550777666"", ""total_da"": 1000}",NO CONFIRMED ORDER,"U: Une pizza Sushi et une Reine moyenne chez Pizza Aures
+A: Combien de : Reine ?
+
+U: Batna centre, rue Larbi Ben M'hidi, 0550777666
+A: Combien de : Reine ?
+
+U: oui
+A: Combien de : Reine ?"

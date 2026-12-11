@@ -1,15 +1,23 @@
+"""Rough context-size helpers used to fill the results sheet.
+
+These are ESTIMATES (characters / 4), not API usage. Real prompt tokens are
+recorded by evaluate.py from the provider response and stored in results.json.
+"""
 import json
-from retriever import Retriever
-from normalize import normalize
+from pathlib import Path
+
 from menus import full_menu_text
+from normalize import normalize
+from retriever import Retriever
 
-ts = json.load(open("tests/testset.json"))
-r = Retriever(6)
+ROOT = Path(__file__).resolve().parent
+cases = json.loads((ROOT / "tests" / "testset.json").read_text(encoding="utf-8"))
 
-rag = [
-    len("\n".join(r.search(normalize(q["question"])))) // 4
-    for q in ts["questions"]
+retriever = Retriever(6)
+rag_sizes = [
+    len("\n".join(retriever.search(normalize(q["question"])))) // 4
+    for q in cases["questions"]
 ]
 
-print("Full:", len(full_menu_text()) // 4)
-print("RAG average:", sum(rag) // len(rag))
+print(f"Full menu context: ~{len(full_menu_text()) // 4} tokens (chars/4)")
+print(f"RAG context: ~{sum(rag_sizes) // len(rag_sizes)} tokens average (chars/4)")

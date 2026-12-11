@@ -38,6 +38,6 @@ def note(lang, code, arg):
     if isinstance(arg, tuple): return t(lang, code, *arg)
     return t(lang, code, arg) if arg is not None and "{}" in T[lang][code] else t(lang, code)
 
-T["fr"].update(ask_qty="Combien de : {} ?", what_change="D'accord, que souhaitez-vous modifier ?", no_ingredient="« {} » n'est pas un ingrédient de {}.", bad_qty="Quantité invalide (de 1 à 20).", invalid_order="Commande invalide, vérifions ensemble.")
-T["dz"].update(ask_qty="Chhal men : {} ?", what_change="Behi, wach theb tbeddel ?", no_ingredient="« {} » machi men les ingrédients ta3 {}.", bad_qty="Quantité machi s7i7a (men 1 l 20).", invalid_order="Commande machi s7i7a, nrâj3ouha m3ak.")
-T["ar"].update(ask_qty="شحال من : {} ؟", what_change="مليح، واش تحب تبدل؟", no_ingredient="« {} » ماشي من مكونات {}.", bad_qty="الكمية غير صحيحة (من 1 إلى 20).", invalid_order="الطلب غير صحيح، نراجعوه معاك.")
+T["fr"].update(ask_qty="Combien de : {} ?", what_change="D'accord, que souhaitez-vous modifier ?", no_ingredient="« {} » n'est pas un ingrédient de {}.", bad_qty="Quantité invalide (de 1 à 20).", invalid_order="Commande invalide, vérifions ensemble.", bad_op="Opération non reconnue : {}.", llm_error="Le service IA est momentanément indisponible. Réessayez dans quelques instants.")
+T["dz"].update(ask_qty="Chhal men : {} ?", what_change="Behi, wach theb tbeddel ?", no_ingredient="« {} » machi men les ingrédients ta3 {}.", bad_qty="Quantité machi s7i7a (men 1 l 20).", invalid_order="Commande machi s7i7a, nrâj3ouha m3ak.", bad_op="Operation machi m3roufa : {}.", llm_error="Service IA machi disponible daba. 3awed 9rib.")
+T["ar"].update(ask_qty="شحال من : {} ؟", what_change="مليح، واش تحب تبدل؟", no_ingredient="« {} » ماشي من مكونات {}.", bad_qty="الكمية غير صحيحة (من 1 إلى 20).", invalid_order="الطلب غير صحيح، نراجعوه معاك.", bad_op="عملية غير معروفة: {}.", llm_error="خدمة الذكاء الاصطناعي غير متاحة حاليا. أعد المحاولة بعد قليل.")

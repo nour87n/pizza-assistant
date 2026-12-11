@@ -7,107 +7,43 @@ user msg -> (retrieve | full menu) -> LLM returns a JSON ACTION
 The LLM never writes the basket, the total or the confirmation: Python does.
 """
 
-import os
-import json
-import re
 import datetime
+import json
+import os
+import re
+import time
 
 from pydantic import ValidationError
 
-from menus import full_menu_text, allowed_numbers, RESTAURANTS
-from order import (
-    Order, Ticket, apply, missing, ticket, subtotal,
-    unit, delivery_fee, total
-)
-from i18n import detect, t, note
+from i18n import detect, note, t
+from llm import chat, last_usage
+from menus import RESTAURANTS, allowed_numbers, full_menu_text
 from normalize import normalize
-from llm import chat
-
-
-SYSTEM = """You are the ordering assistant of 3 pizzerias in Batna.
-Customers write in French, darja (arabizi or Arabic script) or a mix.
-
-You do NOT compute totals and you NEVER invent prices:
-copy prices only from the CONTEXT.
-If the info is not in CONTEXT, say you don't know.
-
-Reply with ONE JSON object:
-{
-  "intent": "question|order|confirm|cancel|other",
-  "restaurant": "<restaurant name from CONTEXT or null>",
-  "ops": [
-    {
-      "op": "add|remove|set_qty|set_size|set_options",
-      "item": "<exact menu item name>",
-      "size": "S|M|L|null",
-      "qty": <int or null>,
-      "remove_ingredients": []
-    }
-  ],
-  "customer": {
-    "address": null,
-    "phone": null,
-    "zone": null
-  },
-  "answer": "<short answer in customer's language, ONLY for questions/greetings; else empty>"
-}
-
-Rules:
-- qty: a number, or an article meaning one
-  (un/une/wahed/wahda/واحد/وحدة) = that number.
-  If the customer names an item with NO number and NO article,
-  qty = null (the system will ask).
-
-- "actually make it two" / "ولا خليها جوج" =>
-  set_qty (qty 2) on the item in the CURRENT BASKET.
-  "add another one" => add.
-  "remove the drink" => remove on the drink in the basket.
-
-- "no onions" / "bla oignon" / "sans champignons" =>
-  set_options with remove_ingredients ["oignon"]
-  on the item already in the basket (NOT a new add).
-
-- "change to large" / "plutôt en grande" =>
-  set_size on the item in the basket.
-
-- A reply that only gives a size or a number refers to
-  the item in the basket that lacks it.
-
-- Sizes: petite=S, moyenne=M, grande=L.
-  Plain drinks/desserts: size null.
-
-- customer.zone must be one of the restaurant's delivery zones.
-
-- yes/oui/ey/نعم after a recap => intent confirm.
-  Cancel everything => intent cancel.
-
-Darja hints:
-bghit/nheb/حاب=I want,
-3tini=give me,
-bla/بلا=without,
-ma3a=with,
-zouj/جوج=2,
-tlata=3,
-wahed=1,
-kbira/كبيرة=L,
-wsta/وسط=M,
-sghira/صغيرة=S,
-ey/نعم/waili=yes,
-la/لا=no.
-
-Write "answer" in the customer's language AND script
-(see CUSTOMER LANGUAGE below).
-Copy item names exactly as in CONTEXT.
-"""
+from order import (
+    Order,
+    Ticket,
+    apply,
+    delivery_fee,
+    missing,
+    subtotal,
+    ticket,
+    total,
+    unit,
+)
+from prompts import SYSTEM
 
 
 YES = {
     "oui", "ok", "daccord", "d'accord", "confirme",
     "confirmer", "yes", "ouais", "parfait", "saha",
-    "tamam", "bien", "sur"
+    "tamam", "bien", "sur", "na3am", "naam", "sahit",
+    "s7a", "مليح", "صحيح", "أكد", "اكد",
 }
 
 NO = {"non", "no", "nan"}
+
+
+ALLOWED_OPS = {"add", "remove", "set_qty", "set_size", "set_options"}
 
 
 def prices_in(text):
@@ -140,7 +76,13 @@ class Assistant:
         self.ret = retriever
         self.persist = True
 
-        self.invented = 0
+        self.invented = 0          # LLM answers containing a price absent from the corpus
+        self.invented_shipped = 0  # such prices that were NOT replaced by the guard (target 0)
+        self.tokens_prompt = 0
+        self.tokens_completion = 0
+        self.llm_seconds = 0.0
+        self.llm_calls = 0
+        self.last_validation_error = None
         self.saved = []
         self.lang = "fr"
 
@@ -152,16 +94,25 @@ class Assistant:
         self.hist = []
 
     def guard(self, text):
-        """
-        Anti-hallucination:
-        every price in an LLM answer must exist in the menu.
-        """
+        """Replace an LLM answer that quotes a price absent from the corpus.
 
-        if prices_in(text) - allowed_numbers():
-            self.invented += 1
-            return t(self.lang, "price_guard")
+        Only prices written with a currency token (DA/DZD/دج/دينار) are
+        detected; a bare number is usually a quantity, so it is left alone.
+        `invented` counts raw hallucinations, `invented_shipped` counts the
+        ones the customer would actually see (target: 0).
+        """
+        bad = prices_in(text) - allowed_numbers()
 
-        return text
+        if not bad:
+            return text
+
+        self.invented += 1
+        safe = t(self.lang, "price_guard")
+
+        if prices_in(safe) - allowed_numbers():
+            self.invented_shipped += 1
+
+        return safe
 
     def retr(self, text):
         return self.ret.search(
@@ -182,6 +133,8 @@ class Assistant:
         Parse and validate the JSON action returned by the LLM.
         Always returns a dictionary with the expected basic fields.
         """
+
+        self.last_validation_error = None
 
         try:
             d = json.loads(raw)
@@ -214,6 +167,10 @@ class Assistant:
             if not isinstance(d["ops"], list):
                 raise ValueError("ops must be a list")
 
+            for op in d["ops"]:
+                if not isinstance(op, dict) or op.get("op") not in ALLOWED_OPS:
+                    raise ValueError(f"Invalid operation: {op!r}")
+
             if not isinstance(d["customer"], dict):
                 raise ValueError("customer must be an object")
 
@@ -223,6 +180,8 @@ class Assistant:
             return d
 
         except (json.JSONDecodeError, ValueError, TypeError) as e:
+
+            self.last_validation_error = f"{type(e).__name__}: {e}"
 
             print("\nInvalid LLM response:")
             print(repr(raw))
@@ -312,7 +271,12 @@ class Assistant:
         )
 
         # Ask the LLM for a JSON action.
+        started = time.perf_counter()
         raw = chat(conversation)
+        self.llm_calls += 1
+        self.llm_seconds += time.perf_counter() - started
+        self.tokens_prompt += last_usage.get("prompt_tokens", 0)
+        self.tokens_completion += last_usage.get("completion_tokens", 0)
 
         # Parse and validate the action.
         d = self.parse_action(raw)
@@ -377,8 +341,13 @@ class Assistant:
                     ctx if self.mode == "rag"
                     else "(full menu pasted)"
                 ),
+                "context_text": ctx,
+                "context_chars": len(ctx),
+                "mode": self.mode,
                 "llm_json": d,
-                "basket": ticket(self.order)
+                "validation_error": self.last_validation_error,
+                "usage": dict(last_usage),
+                "basket": ticket(self.order),
             }
         )
 

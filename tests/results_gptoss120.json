@@ -1,0 +1,163 @@
+[
+  {
+    "mode": "rag",
+    "model": "openai/gpt-oss-120b",
+    "q_ok": 10,
+    "o_ok": 9,
+    "invented_raw": 0,
+    "invented_shipped": 0,
+    "tokens_prompt": 66874,
+    "tokens_completion": 19556,
+    "llm_calls": 57,
+    "llm_seconds": 210.9,
+    "provider_errors": [],
+    "fails": [
+      {
+        "id": "Q01",
+        "input": "Combien coûte la pizza Reine en grande taille chez Pizza Aures ?",
+        "expected": "1300 DA",
+        "got": "Je ne sais pas.",
+        "retrieved": "[Pizza Aures] INFO: opening hours 11:00-23:30, every day. Delivery zones and fees: Batna centre=0 DA, Bouakal=150 DA, Tazoult=300 DA. Promotions: Free delivery for orders of 2500 DA or more. No other promotion at the moment. Minimum order 800 DA. Payment on delivery in cash only. Delivery time 30-45 min. Halal meat. Vegetarian options available.\n[Pizza Aures] Margherita (pizza): ingredients: tomat"
+      },
+      {
+        "id": "Q07",
+        "input": "Quels allergènes contient la Napolitaine chez Napoli Batna ?",
+        "expected": "gluten, lactose, poisson",
+        "got": "Je ne sais pas.",
+        "retrieved": "[Napoli Batna] INFO: opening hours 12:00-23:00, closed on Friday noon. Delivery zones and fees: Batna centre=0 DA, Parc a Fourrage=100 DA, Fesdis=250 DA. Promotions: Free delivery for orders of 3000 DA or more. No other promotion at the moment. Minimum order 1000 DA. Payment cash or Baridimob on delivery. Delivery time 25-40 min. Pork-free kitchen. Gluten-free dough NOT available.\n[Napoli Batna] O"
+      },
+      {
+        "id": "Q10",
+        "input": "واش كاين الدفع ببريدي موب عند Napoli Batna ؟",
+        "expected": "oui, Baridimob à la livraison",
+        "got": "ايه، الدفع بباريديموب متاح عند التسليم",
+        "retrieved": "[Napoli Batna] INFO: opening hours 12:00-23:00, closed on Friday noon. Delivery zones and fees: Batna centre=0 DA, Parc a Fourrage=100 DA, Fesdis=250 DA. Promotions: Free delivery for orders of 3000 DA or more. No other promotion at the moment. Minimum order 1000 DA. Payment cash or Baridimob on delivery. Delivery time 25-40 min. Pork-free kitchen. Gluten-free dough NOT available.\n[Napoli Batna] P"
+      },
+      {
+        "id": "Q12",
+        "input": "شحال ثمن التيراميسو في Pizza Aures ؟",
+        "expected": "350 DA",
+        "got": "ما نعرفش الثمن",
+        "retrieved": "[Pizza Aures] INFO: opening hours 11:00-23:30, every day. Delivery zones and fees: Batna centre=0 DA, Bouakal=150 DA, Tazoult=300 DA. Promotions: Free delivery for orders of 2500 DA or more. No other promotion at the moment. Minimum order 800 DA. Payment on delivery in cash only. Delivery time 30-45 min. Halal meat. Vegetarian options available.\n[Pizza Aures] Orientale (pizza): ingredients: tomate"
+      },
+      {
+        "id": "Q14",
+        "input": "Quel restaurant propose une pizza avec des crevettes ?",
+        "expected": "Napoli Batna (Fruits de Mer)",
+        "got": "Je ne sais pas, aucune pizza avec des crevettes n'est proposée.",
+        "retrieved": "[El Medina Pizza] Margherita (pizza): ingredients: tomate, mozzarella; prices: S=500 DA, M=700 DA, L=900 DA; allergens: gluten, lactose.\n[El Medina Pizza] Fromagere (pizza): ingredients: mozzarella, emmental, gouda, chevre; prices: S=800 DA, M=1050 DA, L=1350 DA; allergens: gluten, lactose.\n[Pizza Aures] Orientale (pizza): ingredients: tomate, mozzarella, merguez, oeuf, olives; prices: S=850 DA, M"
+      },
+      {
+        "id": "C03",
+        "input": "حاب برغر ميزون واحد و ماكلوب بولي واحد من El Medina Pizza / Route de Biskra، حي النصر، ٠٧٧٠١٢٣٤٥٦ / نعم",
+        "expected": "{\"restaurant\": \"El Medina Pizza\", \"items\": [{\"item\": \"Burger Maison\", \"size\": \"standard\", \"qty\": 1, \"options\": []}, {\"item\": \"Makloub Poulet\", \"size\": \"standard\", \"qty\": 1, \"options\": []}], \"zone\": \"Route de Biskra\", \"phone\": \"0770123456\", \"total_da\": 1500}",
+        "got": "NO CONFIRMED ORDER",
+        "retrieved": "U: حاب برغر ميزون واحد و ماكلوب بولي واحد من El Medina Pizza\nA: واش حاب تطلب؟\n\nU: Route de Biskra، حي النصر، ٠٧٧٠١٢٣٤٥٦\nA: \n\nU: نعم\nA: "
+      },
+      {
+        "id": "C04",
+        "input": "Une Thon moyenne et une Merguez moyenne chez Pizza Aures / En fait, mets deux Thon / Tazoult, route nationale 3, 0555667788 / oui",
+        "expected": "{\"restaurant\": \"Pizza Aures\", \"items\": [{\"item\": \"Merguez\", \"size\": \"M\", \"qty\": 1, \"options\": []}, {\"item\": \"Thon\", \"size\": \"M\", \"qty\": 2, \"options\": []}], \"zone\": \"Tazoult\", \"phone\": \"0555667788\", \"total_da\": 3300}",
+        "got": "{\"restaurant\": \"Pizza Aures\", \"items\": [{\"item\": \"Orientale\", \"size\": \"M\", \"qty\": 1, \"options\": []}, {\"item\": \"Thon\", \"size\": \"M\", \"qty\": 2, \"options\": []}], \"zone\": \"Tazoult\", \"phone\": \"0555667788\", \"total_da\": 3300}",
+        "retrieved": "U: Une Thon moyenne et une Merguez moyenne chez Pizza Aures\nA: Quelle est votre zone de livraison ? (Batna centre, Bouakal, Tazoult)\n\nU: En fait, mets deux Thon\nA: Quelle est votre zone de livraison ? (Batna centre, Bouakal, Tazoult)\n\nU: Tazoult, route nationale 3, 0555667788\nA: Récapitulatif :\n- 2 x Thon (M)  = 2200 DA\n- 1 x Orientale (M)  = 1100 DA\nSous-total: 3300 DA | Livraison (Tazoult): 0 DA | **TOTAL: 3300 DA**\nAdresse: route nationale 3 | Tél: 0555667788\n\nConfirmez-vous la commande ? (oui / non)\n\nU: oui\nA: ✅ Commande confirmée ! Elle arrive bientôt."
+      },
+      {
+        "id": "C08",
+        "input": "Une Pesto petite chez Napoli Batna / En fait plutôt en grande / Batna centre, avenue de l'Indépendance, 0770554433 / oui",
+        "expected": "{\"restaurant\": \"Napoli Batna\", \"items\": [{\"item\": \"Pesto\", \"size\": \"L\", \"qty\": 1, \"options\": []}], \"zone\": \"Batna centre\", \"phone\": \"0770554433\", \"total_da\": 1450}",
+        "got": "NO CONFIRMED ORDER",
+        "retrieved": "U: Une Pesto petite chez Napoli Batna\nA: Que souhaitez-vous commander ?\n\nU: En fait plutôt en grande\nA: Que souhaitez-vous commander ?\n\nU: Batna centre, avenue de l'Indépendance, 0770554433\nA: Que souhaitez-vous commander ?\n\nU: oui\nA: Que souhaitez-vous commander ?"
+      },
+      {
+        "id": "C09",
+        "input": "Calzone chez Pizza Aures / Grande / 2 / Bouakal, rue 8 mai, 0555000111 / oui",
+        "expected": "{\"restaurant\": \"Pizza Aures\", \"items\": [{\"item\": \"Calzone\", \"size\": \"L\", \"qty\": 2, \"options\": []}], \"zone\": \"Bouakal\", \"phone\": \"0555000111\", \"total_da\": 2900}",
+        "got": "{\"restaurant\": \"Pizza Aures\", \"items\": [{\"item\": \"Calzone\", \"size\": \"L\", \"qty\": 4, \"options\": []}], \"zone\": \"Bouakal\", \"phone\": \"0555000111\", \"total_da\": 5800}",
+        "retrieved": "U: Calzone chez Pizza Aures\nA: Quelle taille (S / M / L) pour : Calzone ?\n\nU: Grande\nA: Combien de : Calzone ?\n\nU: 2\nA: Quelle est votre zone de livraison ? (Batna centre, Bouakal, Tazoult)\n\nU: Bouakal, rue 8 mai, 0555000111\nA: Récapitulatif :\n- 4 x Calzone (L)  = 5800 DA\nSous-total: 5800 DA | Livraison (Bouakal): 0 DA | **TOTAL: 5800 DA**\nAdresse: rue 8 mai | Tél: 0555000111\n\nConfirmez-vous la commande ? (oui / non)\n\nU: oui\nA: ✅ Commande confirmée ! Elle arrive bientôt."
+      },
+      {
+        "id": "C10",
+        "input": "bghit tlata Makloub Poulet men El Medina Pizza / El Alia, cité des fleurs, 0661778899 / ey",
+        "expected": "{\"restaurant\": \"El Medina Pizza\", \"items\": [{\"item\": \"Makloub Poulet\", \"size\": \"standard\", \"qty\": 3, \"options\": []}], \"zone\": \"El Alia\", \"phone\": \"0661778899\", \"total_da\": 2000}",
+        "got": "NO CONFIRMED ORDER",
+        "retrieved": "U: bghit tlata Makloub Poulet men El Medina Pizza\nA: ma3raftch\n\nU: El Alia, cité des fleurs, 0661778899\nA: \n\nU: ey\nA: Wach theb tcommandi ?"
+      },
+      {
+        "id": "C13",
+        "input": "Une Margherita moyenne et une Orientale grande chez Pizza Aures / Retire la Margherita et ajoute un Tiramisu / Tazoult, rue 1er novembre, 0560123123 / oui",
+        "expected": "{\"restaurant\": \"Pizza Aures\", \"items\": [{\"item\": \"Orientale\", \"size\": \"L\", \"qty\": 1, \"options\": []}, {\"item\": \"Tiramisu\", \"size\": \"standard\", \"qty\": 1, \"options\": []}], \"zone\": \"Tazoult\", \"phone\": \"0560123123\", \"total_da\": 2050}",
+        "got": "{\"restaurant\": \"Pizza Aures\", \"items\": [{\"item\": \"Orientale\", \"size\": \"L\", \"qty\": 1, \"options\": []}, {\"item\": \"Tiramisu\", \"size\": \"standard\", \"qty\": 2, \"options\": []}], \"zone\": \"Tazoult\", \"phone\": \"0560123123\", \"total_da\": 2400}",
+        "retrieved": "U: Une Margherita moyenne et une Orientale grande chez Pizza Aures\nA: Quelle est votre zone de livraison ? (Batna centre, Bouakal, Tazoult)\n\nU: Retire la Margherita et ajoute un Tiramisu\nA: Quelle est votre zone de livraison ? (Batna centre, Bouakal, Tazoult)\n\nU: Tazoult, rue 1er novembre, 0560123123\nA: Récapitulatif :\n- 1 x Orientale (L)  = 1400 DA\n- 2 x Tiramisu (standard)  = 700 DA\nSous-total: 2100 DA | Livraison (Tazoult): 300 DA | **TOTAL: 2400 DA**\nAdresse: rue 1er novembre | Tél: 0560123123\n\nConfirmez-vous la commande ? (oui / non)\n\nU: oui\nA: ✅ Commande confirmée ! Elle arrive bientôt."
+      }
+    ],
+    "answer_accuracy": "10/15 = 67%",
+    "exact_orders": "9/15 = 60%",
+    "avg_prompt_tokens": 1173,
+    "avg_completion_tokens": 343,
+    "avg_llm_seconds": 3.7,
+    "seconds": 419
+  },
+  {
+    "mode": "full",
+    "model": "openai/gpt-oss-120b",
+    "q_ok": 14,
+    "o_ok": 10,
+    "invented_raw": 0,
+    "invented_shipped": 0,
+    "tokens_prompt": 189604,
+    "tokens_completion": 17131,
+    "llm_calls": 57,
+    "llm_seconds": 312.2,
+    "provider_errors": [],
+    "fails": [
+      {
+        "id": "Q10",
+        "input": "واش كاين الدفع ببريدي موب عند Napoli Batna ؟",
+        "expected": "oui, Baridimob à la livraison",
+        "got": "ايه، تقدر تدفع بالباريديموب مع التسليم.",
+        "retrieved": "(full menu pasted)"
+      },
+      {
+        "id": "C01",
+        "input": "Bonjour, je voudrais une Reine grande et un Coca chez Pizza Aures / Batna centre, 12 rue Didouche, 0550112233 / oui",
+        "expected": "{\"restaurant\": \"Pizza Aures\", \"items\": [{\"item\": \"Coca-Cola 33cl\", \"size\": \"standard\", \"qty\": 1, \"options\": []}, {\"item\": \"Reine\", \"size\": \"L\", \"qty\": 1, \"options\": []}], \"zone\": \"Batna centre\", \"phone\": \"0550112233\", \"total_da\": 1400}",
+        "got": "NO CONFIRMED ORDER",
+        "retrieved": "U: Bonjour, je voudrais une Reine grande et un Coca chez Pizza Aures\nA: Combien de : Reine, Coca-Cola 33cl ?\n\nU: Batna centre, 12 rue Didouche, 0550112233\nA: Combien de : Reine, Coca-Cola 33cl ?\n\nU: oui\nA: Combien de : Reine, Coca-Cola 33cl ?"
+      },
+      {
+        "id": "C11",
+        "input": "Une Quattro Stagioni moyenne sans champignons et une Panna Cotta chez Napoli Batna / Fesdis, rue des frères, 0550334455 / oui",
+        "expected": "{\"restaurant\": \"Napoli Batna\", \"items\": [{\"item\": \"Panna Cotta\", \"size\": \"standard\", \"qty\": 1, \"options\": []}, {\"item\": \"Quattro Stagioni\", \"size\": \"M\", \"qty\": 1, \"options\": [\"sans champignons\"]}], \"zone\": \"Fesdis\", \"phone\": \"0550334455\", \"total_da\": 1850}",
+        "got": "NO CONFIRMED ORDER",
+        "retrieved": "U: Une Quattro Stagioni moyenne sans champignons et une Panna Cotta chez Napoli Batna\nA: Combien de : Quattro Stagioni, Panna Cotta ?\n\nU: Fesdis, rue des frères, 0550334455\nA: Combien de : Quattro Stagioni, Panna Cotta ?\n\nU: oui\nA: Combien de : Quattro Stagioni, Panna Cotta ?"
+      },
+      {
+        "id": "C13",
+        "input": "Une Margherita moyenne et une Orientale grande chez Pizza Aures / Retire la Margherita et ajoute un Tiramisu / Tazoult, rue 1er novembre, 0560123123 / oui",
+        "expected": "{\"restaurant\": \"Pizza Aures\", \"items\": [{\"item\": \"Orientale\", \"size\": \"L\", \"qty\": 1, \"options\": []}, {\"item\": \"Tiramisu\", \"size\": \"standard\", \"qty\": 1, \"options\": []}], \"zone\": \"Tazoult\", \"phone\": \"0560123123\", \"total_da\": 2050}",
+        "got": "{\"restaurant\": \"Pizza Aures\", \"items\": [{\"item\": \"Orientale\", \"size\": \"L\", \"qty\": 1, \"options\": []}, {\"item\": \"Tiramisu\", \"size\": \"standard\", \"qty\": 2, \"options\": []}], \"zone\": \"Tazoult\", \"phone\": \"0560123123\", \"total_da\": 2400}",
+        "retrieved": "U: Une Margherita moyenne et une Orientale grande chez Pizza Aures\nA: Quelle est votre zone de livraison ? (Batna centre, Bouakal, Tazoult)\n\nU: Retire la Margherita et ajoute un Tiramisu\nA: Quelle est votre zone de livraison ? (Batna centre, Bouakal, Tazoult)\n\nU: Tazoult, rue 1er novembre, 0560123123\nA: Récapitulatif :\n- 1 x Orientale (L)  = 1400 DA\n- 2 x Tiramisu (standard)  = 700 DA\nSous-total: 2100 DA | Livraison (Tazoult): 300 DA | **TOTAL: 2400 DA**\nAdresse: rue 1er novembre | Tél: 0560123123\n\nConfirmez-vous la commande ? (oui / non)\n\nU: oui\nA: ✅ Commande confirmée ! Elle arrive bientôt."
+      },
+      {
+        "id": "C14",
+        "input": "bghit wahda Quatre Fromages kbira men Pizza Aures / zid wa7da okhra Quatre Fromages kbira / Batna centre, cité Kechida, 0661909090 / ey",
+        "expected": "{\"restaurant\": \"Pizza Aures\", \"items\": [{\"item\": \"Quatre Fromages\", \"size\": \"L\", \"qty\": 2, \"options\": []}], \"zone\": \"Batna centre\", \"phone\": \"0661909090\", \"total_da\": 3000}",
+        "got": "{\"restaurant\": \"Pizza Aures\", \"items\": [{\"item\": \"Quatre Fromages\", \"size\": \"L\", \"qty\": 3, \"options\": []}], \"zone\": \"Batna centre\", \"phone\": \"0661909090\", \"total_da\": 4500}",
+        "retrieved": "U: bghit wahda Quatre Fromages kbira men Pizza Aures\nA: Fin theb nwaslek ? (zone : Batna centre, Bouakal, Tazoult)\n\nU: zid wa7da okhra Quatre Fromages kbira\nA: Fin theb nwaslek ? (zone : Batna centre, Bouakal, Tazoult)\n\nU: Batna centre, cité Kechida, 0661909090\nA: Molakhas :\n- 3 x Quatre Fromages (L)  = 4500 DA\nSous-total: 4500 DA | Tawsil (Batna centre): 0 DA | **TOTAL: 4500 DA**\n3enwan: cité Kechida | Tel: 0661909090\n\nTconfirmi la commande ? (ey / la)\n\nU: ey\nA: ✅ Commande confirmée ! Twaslek 9rib."
+      },
+      {
+        "id": "C15",
+        "input": "Une pizza Sushi et une Reine moyenne chez Pizza Aures / Batna centre, rue Larbi Ben M'hidi, 0550777666 / oui",
+        "expected": "{\"restaurant\": \"Pizza Aures\", \"items\": [{\"item\": \"Reine\", \"size\": \"M\", \"qty\": 1, \"options\": []}], \"zone\": \"Batna centre\", \"phone\": \"0550777666\", \"total_da\": 1000}",
+        "got": "NO CONFIRMED ORDER",
+        "retrieved": "U: Une pizza Sushi et une Reine moyenne chez Pizza Aures\nA: Quelle est votre zone de livraison ? (Batna centre, Bouakal, Tazoult)\n\nU: Batna centre, rue Larbi Ben M'hidi, 0550777666\nA: Désolé, nous n'avons pas de pizza Sushi.\nQuelle est votre zone de livraison ? (Batna centre, Bouakal, Tazoult)\n\nU: oui\nA: Récapitulatif :\n- 1 x Reine (M)  = 1000 DA\nSous-total: 1000 DA | Livraison (Batna centre): 0 DA | **TOTAL: 1000 DA**\nAdresse: rue Larbi Ben M'hidi | Tél: 0550777666\n\nConfirmez-vous la commande ? (oui / non)"
+      }
+    ],
+    "answer_accuracy": "14/15 = 93%",
+    "exact_orders": "10/15 = 67%",
+    "avg_prompt_tokens": 3326,
+    "avg_completion_tokens": 301,
+    "avg_llm_seconds": 5.48,
+    "seconds": 519
+  }
+]

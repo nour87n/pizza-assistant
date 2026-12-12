@@ -6,12 +6,14 @@
 \usepackage[table]{xcolor}
 \usepackage[hidelinks]{hyperref}
 \usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+
 \definecolor{acc}{HTML}{C2410C}
 \definecolor{soft}{HTML}{FFF3E6}
-\newcommand{\tbd}[1]{\textcolor{red}{\textbf{[#1]}}} % RED = to fill in later, delete the red when done
 \setlist{nosep,leftmargin=*}
-\setlength{\parindent}{0pt}\setlength{\parskip}{2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
 \renewcommand{\arraystretch}{1.12}
+
 \titleformat{\section}{\large\bfseries\color{acc}}{\thesection.}{0.4em}{}[{\color{acc}\titlerule[0.6pt]}]
 \titlespacing*{\section}{0pt}{7pt}{3pt}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
@@ -21,22 +23,28 @@
 \begin{document}
 \pagestyle{empty}
 
-\begin{minipage}{0.72\textwidth}
+\begin{minipage}{0.68\textwidth}
 {\LARGE\bfseries\color{acc} Pizza Ordering Assistant for Batna}\\[1pt]
 {\large Results sheet --- Generative AI mini-project, Project 1}
 \end{minipage}\hfill
-\begin{minipage}{0.26\textwidth}\raggedleft\small
-Universit\'e de Batna 2\\ Group: \tbd{names}\\ Repo: \tbd{GitHub link}
+\begin{minipage}{0.30\textwidth}\raggedleft\footnotesize
+Universit\'e de Batna 2\\
+Group: REBAI Nour, RADJOUH Aya\\
+Repo: \url{https://github.com/nour87n/pizza-assistant}
 \end{minipage}
 
 %------------------------------------------------------------
 \section{Goal and data}
-\textbf{Goal.} A text assistant that answers questions about pizzeria menus and takes a full order in French, darja (arabizi or Arabic script) or a mix. The result is a validated JSON ticket with an exact total computed by Python.\\
-\textbf{Corpus.} 3 fictional restaurants, 15 items each (sizes, prices in DA, ingredients), plus hours, delivery zones and fees, promotions and an FAQ. Allergens are derived from ingredients by rules.\\
-\textbf{Test set.} 30 cases written \emph{before} the evaluation: 15 menu questions with the expected answer and 15 scripted orders with the expected ticket (7 contain a modification). Languages: French, arabizi, Arabic script, mixed.
+
+\textbf{Goal.} A text assistant that answers questions about pizzeria menus and takes a full order in French, darja (arabizi or Arabic script) or a mix. The result is a validated JSON ticket with an exact total computed by Python.
+
+\textbf{Corpus.} 3 fictional restaurants, 15 items each (sizes, prices in DA, ingredients), plus hours, delivery zones and fees, promotions and a FAQ. Allergens are derived from ingredients by rules.
+
+\textbf{Test set.} 30 cases written \emph{before} the evaluation: 15 menu questions with expected answers and 15 scripted orders with expected tickets (7 contain a modification). Languages: French, arabizi, Arabic script, mixed.
 
 %------------------------------------------------------------
 \section{Architecture}
+
 Main idea: \textbf{the LLM understands, Python decides.} The LLM only returns a small JSON ``action''. It never writes the basket, the total or the confirmation.
 
 \begin{center}
@@ -44,22 +52,23 @@ Main idea: \textbf{the LLM understands, Python decides.} The LLM only returns a 
 \node (a) {Customer\\message};
 \node (b) [right=of a] {1. Language\\detection\\(rules)};
 \node (c) [right=of b] {2. Context:\\RAG chunks\\\emph{or} full menu};
-\node (d) [right=of c,fill=blue!12] {3. LLM (Groq)\\returns a\\JSON action};
+\node (d) [right=of c,fill=blue!12] {3. Groq API\\returns a\\JSON action};
 \node (e) [right=of d,fill=green!14] {4. Python:\\validate, basket,\\total, missing info};
 \node (f) [right=of e] {5. Reply +\\recap +\\confirmation};
 \foreach \x/\y in {a/b,b/c,c/d,d/e,e/f} \draw[->] (\x)--(\y);
 \end{tikzpicture}
 \end{center}
 
-Blue = the LLM only reads and proposes. Green = Python checks, applies and computes. Then the validated ticket is saved in \texttt{orders.jsonl} and in Google Sheets (bonus). A free-text answer is checked by the \emph{price guard}: every price must exist in the corpus, otherwise the answer is replaced.
+Blue = the LLM only reads and proposes. Green = Python checks, applies and computes. Then the validated ticket is saved in \texttt{orders.jsonl} and in Google Sheets (bonus). A free-text answer is checked by the \emph{price guard}: every price must exist in the corpus, otherwise the answer is replaced. The project demonstrates RAG, prompt engineering, structured JSON output, Pydantic validation, multi-turn state/slot filling, and grounding through the price guard.
 
 %------------------------------------------------------------
 \section{How each required feature is done}
+
 \tabstyle
 \begin{tabularx}{\textwidth}{@{}c>{\bfseries\raggedright\arraybackslash}p{3.6cm}Y@{}}
 \toprule
 \rowcolor{acc!22}\textbf{\#} & \textbf{Requirement} & \textbf{Our implementation} \\ \midrule
-1 & RAG question answering & Multilingual embeddings, top-6 chunks: one chunk per item and one INFO chunk per restaurant (hours, delivery, promotions). \\
+1 & RAG question answering & Multilingual embeddings, top-6 item chunks plus one INFO chunk per restaurant (hours, delivery, promotions). \\
 2 & Multi-turn ordering & Python slot filling: restaurant, size, quantity, zone, address, phone. The next missing field becomes the next question. \\
 3 & Modifications & The LLM proposes operations (add, remove, set\_qty, set\_size, set\_options); Python applies them to the basket. \\
 4 & Validated JSON basket & Pydantic \texttt{Line} and \texttt{Ticket} schemas. An item or ingredient not on the menu is refused. \\
@@ -70,12 +79,13 @@ Blue = the LLM only reads and proposes. Green = Python checks, applies and compu
 
 %------------------------------------------------------------
 \section{Technical choices and why}
+
 \tabstyle
 \begin{tabularx}{\textwidth}{@{}>{\bfseries\raggedright\arraybackslash}p{4.6cm}Y@{}}
 \toprule
 \rowcolor{acc!22}\textbf{Choice} & \textbf{Justification} \\ \midrule
-Groq API, \tbd{model 1} (and \tbd{model 2}) & Free, fast, JSON mode. The second model is for the bonus comparison. \\
-LLM returns a JSON action & Easy to check. A wrong LLM output cannot corrupt the basket. \\
+Groq API: \texttt{qwen/qwen3.8-27b} and \texttt{openai/gpt-oss-120b} & Qwen is the application default; GPT-OSS is the comparison model. Same test set, prompt and code for both runs. \\
+LLM returns a JSON action & Easy to check. A wrong LLM output cannot directly write to the basket or calculate its total. \\
 MiniLM multilingual embeddings, cosine in numpy & Handles French and Arabic, no vector database, easy to explain. \\
 Restaurant filter + INFO chunk & If the customer names a restaurant we search only it. Fixed an arabizi failure on opening hours. \\
 Rules for language and confirmation & Predictable and testable; the LLM cannot ``confirm'' by mistake. \\
@@ -85,54 +95,73 @@ Gradio interface & Fast to build; receipt view and a panel showing what the LLM 
 %------------------------------------------------------------
 \newpage
 \section{Measurements (on the 30-case test set)}
-\textbf{Table 1 --- The three mandatory measures.} Exact order = same restaurant, items, sizes, quantities, options (we also check zone, phone and total, which is stricter than the handout). ``Raw'' = prices the LLM tried to invent; ``shipped'' = prices the customer really saw after the guard (target 0).
+
+\textbf{Protocol.} Both models ran on the same frozen test set with the same system prompt, $k=6$, temperature 0, JSON mode, and a fresh empty basket per case. The only change between runs is the model ID. Both runs completed with zero provider errors.
+
+\textbf{Table 1 --- The three mandatory measures.} Exact order = same restaurant, items, sizes, quantities and options (we also check zone, phone and total, which is stricter than the handout). ``Raw'' = prices the LLM tried to invent; ``shipped'' = prices the customer really saw after the guard (target 0).
 
 \tabstyle
 \begin{tabularx}{\textwidth}{@{}>{\bfseries}lCCCC@{}}
 \toprule
 \rowcolor{acc!22}\textbf{Setup} & \textbf{Answer accuracy (/15)} & \textbf{Exact orders (/15)} & \textbf{Invented prices, raw} & \textbf{Invented prices, shipped} \\ \midrule
-\tbd{model 1} + RAG & \tbd{x} & \tbd{x} & \tbd{x} & \tbd{x} \\
-\tbd{model 1} + full menu & \tbd{x} & \tbd{x} & \tbd{x} & \tbd{x} \\
-\tbd{model 2} + RAG & \tbd{x} & \tbd{x} & \tbd{x} & \tbd{x} \\
-\tbd{model 2} + full menu & \tbd{x} & \tbd{x} & \tbd{x} & \tbd{x} \\ \bottomrule
+Qwen 3.8 27B + RAG & 11/15 (73\%) & 13/15 (87\%) & 0 & 0 \\
+Qwen 3.8 27B + full menu & 13/15 (87\%) & 14/15 (93\%) & 0 & 0 \\
+GPT-OSS 120B + RAG & 10/15 (67\%) & 9/15 (60\%) & 0 & 0 \\
+GPT-OSS 120B + full menu & 14/15 (93\%) & 10/15 (67\%) & 0 & 0 \\ \bottomrule
 \end{tabularx}
 
 \vspace{4pt}
-\textbf{Table 2 --- What does RAG buy compared with the menu pasted in the prompt?} (same model, same test set)
+\textbf{Table 2 --- RAG compared with the full menu pasted in the prompt.} Token and time values are averages \emph{per LLM call}, not per case. For accuracy and orders, the advantage is quality; for tokens and time, it is cost. Compare RAG and full menu within each model; token counts can differ between model tokenizers.
 
 \tabstyle
 \begin{tabularx}{\textwidth}{@{}>{\bfseries}lCCC@{}}
 \toprule
-\rowcolor{acc!22} & \textbf{RAG} & \textbf{Full menu pasted} & \textbf{Better} \\ \midrule
-Answer accuracy (/15) & \tbd{x} & \tbd{x} & \tbd{rag/full/tie} \\
-Exact orders (/15) & \tbd{x} & \tbd{x} & \tbd{rag/full/tie} \\
-Average prompt tokens & \tbd{x} & about 1\,900 & \tbd{rag/full} \\
-Average time per answer (s) & \tbd{x} & \tbd{x} & \tbd{rag/full} \\ \bottomrule
+\rowcolor{acc!22}\textbf{Model / measure} & \textbf{RAG} & \textbf{Full menu} & \textbf{Advantage} \\ \midrule
+Qwen --- Answer accuracy & 11/15 (73\%) & 13/15 (87\%) & Full menu \\
+Qwen --- Exact orders & 13/15 (87\%) & 14/15 (93\%) & Full menu \\
+Qwen --- Prompt tokens per call & 1,227 & 3,540 & RAG \\
+Qwen --- LLM time per call (s) & 5.8 & 9.0 & RAG \\
+GPT-OSS --- Answer accuracy & 10/15 (67\%) & 14/15 (93\%) & Full menu \\
+GPT-OSS --- Exact orders & 9/15 (60\%) & 10/15 (67\%) & Full menu \\
+GPT-OSS --- Prompt tokens per call & 1,173 & 3,326 & RAG \\
+GPT-OSS --- LLM time per call (s) & 3.7 & 5.5 & RAG \\ \bottomrule
 \end{tabularx}
 
-\textbf{Conclusion.} \tbd{2--3 sentences: which mode won, by how much, and why. If pasting the menus wins, say it clearly (3 menus are only about 1\,900 tokens). Say when RAG would become necessary.}
+\textbf{Conclusion.} Full-menu mode gave better question-answering results for both models. GPT-OSS reached the highest answer accuracy (14/15, 93\%), while Qwen achieved the highest exact-order accuracy (14/15, 93\%). This suggests that answering menu questions and managing a multi-turn order are different challenges: a model can perform well at retrieving facts but still make mistakes when updating a basket. For both models, RAG used fewer prompt tokens and was faster; full-menu mode used about 2.8--2.9 times as many prompt tokens per call, so RAG remains the more efficient approach as menus grow. Full mode did not eliminate basket errors: GPT-OSS still had only 10/15 exact orders, with failures such as C13 and C15. Both models produced zero invented prices in the raw and customer-visible outputs.
+
+\textbf{Evaluation note.} GPT-OSS answered Q10 correctly in both modes, but its Arabic spelling of ``Baridimob'' did not match the expected key, so the exact-match evaluator marked it wrong. Counting Q10 would give 11/15 in RAG and 15/15 in full menu; the table keeps the strict scores for consistency. A different strict case is Q15 for Qwen: it gave real El Medina prices, but the test asks for no price at all.
 
 %------------------------------------------------------------
 \section{Three failures analysed}
-\tabstyle
-\begin{tabularx}{\textwidth}{@{}>{\bfseries}cYYY@{}}
-\toprule
-\rowcolor{acc!22}\textbf{ID} & \textbf{What happened} & \textbf{Why (cause)} & \textbf{Fix or limit} \\ \midrule
-\tbd{id} & \tbd{expected vs got} & \tbd{cause} & \tbd{fix} \\
-\tbd{id} & \tbd{expected vs got} & \tbd{cause} & \tbd{fix} \\
-\tbd{id} & \tbd{expected vs got} & \tbd{cause} & \tbd{fix} \\ \bottomrule
-\end{tabularx}
+
+\textbf{1. Q14 --- retrieval miss (GPT-OSS, RAG).}
+Expected: \emph{Napoli Batna (Fruits de Mer)}.
+Got: \emph{``Je ne sais pas, aucune pizza avec des crevettes n'est propos\'ee.''}
+Napoli Batna sells a Fruits de Mer pizza with shrimp, but the top-6 retrieved chunks contained only El Medina and Pizza Aures items, so the model had no evidence. Fix: increase $k$ or add ingredient synonyms (crevettes $\rightarrow$ fruits de mer).
+
+\smallskip
+\textbf{2. C04 --- wrong item, correct total (GPT-OSS, RAG).}
+Expected: Merguez M $\times$1 + Thon M $\times$2, 3300 DA.
+Got: Orientale M $\times$1 + Thon M $\times$2, 3300 DA.
+After ``mets deux Thon'', the model replaced the Merguez line with Orientale. The total is still right because both medium pizzas cost 1100 DA, so only a full-ticket comparison catches the error. Fix: modifications must target the existing line; add a regression test.
+
+\smallskip
+\textbf{3. C09 --- quantity applied twice (GPT-OSS, RAG).}
+Expected: Calzone L $\times$2, 2900 DA.
+Got: Calzone L $\times$4, 5800 DA.
+The customer answered ``2'' to the quantity question, but the recap shows 4: the quantity was applied twice. Fix: set the stated quantity instead of adding it; add a regression test.
+
+\smallskip
+\textit{Full mode also had order failures (C13: 1 Tiramisu became 2; C15: the zone question was repeated), so it improved Q\&A but did not eliminate basket errors.}
 
 %------------------------------------------------------------
 \section{Limits}
+
 \begin{itemize}
-\item Small fictional corpus (3 restaurants, 15 items): results may change on a real, large menu.
-\item Darja understanding depends on the LLM. Our arabizi lexicon covers few words, so other spellings can fail in RAG mode.
-\item Fixed replies are templates written by us; menu item names stay in French.
-\item Promotions are information, plus free delivery above a threshold; no percentage discount in the total.
-\item The price guard cannot catch a wrong price that equals another real price.
-\item Only 30 test cases: one case is about 3 points, so small differences are not reliable. The free Groq tier also has rate limits.
-\item \tbd{limits found from our own results}
+\item Small fictional corpus (3 restaurants, 15 items): the results may not generalise to a real, large menu.
+\item Darja and Arabic coverage is partial: the arabizi lexicon is small and Arabic-script menu names are not aliased, so some valid orders still fail.
+\item The price guard only detects amounts written with a currency token (\texttt{DA}, \texttt{DZD}, or the Arabic words for dinar) and cannot detect a wrong price that happens to equal another valid price.
+\item Only 30 cases (about 3 points each). Free-tier rate limits can pause a model, and strict exact matching can mark a semantically correct answer wrong (Q10).
 \end{itemize}
 
 \end{document}

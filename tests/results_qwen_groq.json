@@ -1,10 +1,16 @@
 [
   {
     "mode": "rag",
+    "model": "qwen/qwen3.8-27b",
     "q_ok": 11,
     "o_ok": 13,
     "invented_raw": 0,
-    "invented_shipped": 8,
+    "invented_shipped": 0,
+    "tokens_prompt": 67502,
+    "tokens_completion": 5951,
+    "llm_calls": 55,
+    "llm_seconds": 319.2,
+    "provider_errors": [],
     "fails": [
       {
         "id": "Q01",
@@ -17,21 +23,21 @@
         "id": "Q07",
         "input": "Quels allergènes contient la Napolitaine chez Napoli Batna ?",
         "expected": "gluten, lactose, poisson",
-        "got": "Je ne trouve pas de pizza « Napolitaine » sur notre menu. Nos pizzas disponibles : Burrata (allergènes : gluten, lactose). Souhaitez-vous autre chose ?",
+        "got": "Je ne trouve pas de pizza nommée \"Napolitaine\" dans le menu de Napoli Batna. Les pizzas disponibles sont la Burrata (allergènes : gluten, lactose) et la Lasagne (allergènes : gluten, lactose).",
         "retrieved": "[Napoli Batna] INFO: opening hours 12:00-23:00, closed on Friday noon. Delivery zones and fees: Batna centre=0 DA, Parc a Fourrage=100 DA, Fesdis=250 DA. Promotions: Free delivery for orders of 3000 DA or more. No other promotion at the moment. Minimum order 1000 DA. Payment cash or Baridimob on delivery. Delivery time 25-40 min. Pork-free kitchen. Gluten-free dough NOT available.\n[Napoli Batna] O"
       },
       {
         "id": "Q12",
         "input": "شحال ثمن التيراميسو في Pizza Aures ؟",
         "expected": "350 DA",
-        "got": "ما نعرفش ثمن التيراميسو",
+        "got": "ما عندناش تيراميسو في القائمة.",
         "retrieved": "[Pizza Aures] INFO: opening hours 11:00-23:30, every day. Delivery zones and fees: Batna centre=0 DA, Bouakal=150 DA, Tazoult=300 DA. Promotions: Free delivery for orders of 2500 DA or more. No other promotion at the moment. Minimum order 800 DA. Payment on delivery in cash only. Delivery time 30-45 min. Halal meat. Vegetarian options available.\n[Pizza Aures] Orientale (pizza): ingredients: tomate"
       },
       {
         "id": "Q14",
         "input": "Quel restaurant propose une pizza avec des crevettes ?",
         "expected": "Napoli Batna (Fruits de Mer)",
-        "got": "Désolé, aucun de nos restaurants ne propose de pizza avec des crevettes.",
+        "got": "Aucun des restaurants proposés ne propose de pizza avec des crevettes.",
         "retrieved": "[El Medina Pizza] Margherita (pizza): ingredients: tomate, mozzarella; prices: S=500 DA, M=700 DA, L=900 DA; allergens: gluten, lactose.\n[El Medina Pizza] Fromagere (pizza): ingredients: mozzarella, emmental, gouda, chevre; prices: S=800 DA, M=1050 DA, L=1350 DA; allergens: gluten, lactose.\n[Pizza Aures] Orientale (pizza): ingredients: tomate, mozzarella, merguez, oeuf, olives; prices: S=850 DA, M"
       },
       {
@@ -42,34 +48,60 @@
         "retrieved": "U: حاب برغر ميزون واحد و ماكلوب بولي واحد من El Medina Pizza\nA: « برغر ميزون » ما كاينش في قائمة El Medina Pizza.\n« ماكلوب بولي » ما كاينش في قائمة El Medina Pizza.\nواش حاب تطلب؟\n\nU: Route de Biskra، حي النصر، ٠٧٧٠١٢٣٤٥٦\nA: \n\nU: نعم\nA: واش حاب تطلب؟"
       },
       {
-        "id": "C10",
-        "input": "bghit tlata Makloub Poulet men El Medina Pizza / El Alia, cité des fleurs, 0661778899 / ey",
-        "expected": "{\"restaurant\": \"El Medina Pizza\", \"items\": [{\"item\": \"Makloub Poulet\", \"size\": \"standard\", \"qty\": 3, \"options\": []}], \"zone\": \"El Alia\", \"phone\": \"0661778899\", \"total_da\": 2000}",
-        "got": "NO CONFIRMED ORDER",
-        "retrieved": "U: bghit tlata Makloub Poulet men El Medina Pizza\nA: Wach theb tcommandi ?\n\nU: El Alia, cité des fleurs, 0661778899\nA: Wakha, sejjelna: El Alia, cité des fleurs, 0661778899. Ama Makloub Poulet ma kayench f menu ta3 El Medina Pizza. 3andna: Margherita, Vegetale, Medina Speciale, Cheese Burger, Fromagere, Thon Oignon, Harissa Poulet, w boissons. Wach bghiti wahda menhom?\n\nU: ey\nA: Wach menhom? Margherita, Vegetale, Medina Speciale, Cheese Burger, Fromagere, Thon Oignon wla Harissa Poulet? Goli liya ch7al men wahda w chnou l'9adha (sghira, wsta, kbira)."
+        "id": "C15",
+        "input": "Une pizza Sushi et une Reine moyenne chez Pizza Aures / Batna centre, rue Larbi Ben M'hidi, 0550777666 / oui",
+        "expected": "{\"restaurant\": \"Pizza Aures\", \"items\": [{\"item\": \"Reine\", \"size\": \"M\", \"qty\": 1, \"options\": []}], \"zone\": \"Batna centre\", \"phone\": \"0550777666\", \"total_da\": 1000}",
+        "got": "{\"restaurant\": \"Pizza Aures\", \"items\": [{\"item\": \"Reine\", \"size\": \"M\", \"qty\": 2, \"options\": []}], \"zone\": \"Batna centre\", \"phone\": \"0550777666\", \"total_da\": 2000}",
+        "retrieved": "U: Une pizza Sushi et une Reine moyenne chez Pizza Aures\nA: Quelle est votre zone de livraison ? (Batna centre, Bouakal, Tazoult)\n\nU: Batna centre, rue Larbi Ben M'hidi, 0550777666\nA: Récapitulatif :\n- 2 x Reine (M)  = 2000 DA\nSous-total: 2000 DA | Livraison (Batna centre): 0 DA | **TOTAL: 2000 DA**\nAdresse: rue Larbi Ben M'hidi | Tél: 0550777666\n\nConfirmez-vous la commande ? (oui / non)\n\nU: oui\nA: ✅ Commande confirmée ! Elle arrive bientôt."
       }
     ],
     "answer_accuracy": "11/15 = 73%",
     "exact_orders": "13/15 = 87%",
-    "seconds": 1447
+    "avg_prompt_tokens": 1227,
+    "avg_completion_tokens": 108,
+    "avg_llm_seconds": 5.8,
+    "seconds": 528
   },
   {
     "mode": "full",
-    "q_ok": 15,
+    "model": "qwen/qwen3.8-27b",
+    "q_ok": 13,
     "o_ok": 14,
     "invented_raw": 0,
-    "invented_shipped": 8,
+    "invented_shipped": 0,
+    "tokens_prompt": 191155,
+    "tokens_completion": 5861,
+    "llm_calls": 54,
+    "llm_seconds": 486.1,
+    "provider_errors": [],
     "fails": [
+      {
+        "id": "Q09",
+        "input": "Quelle est la pizza la moins chère en petite taille chez El Medina Pizza ?",
+        "expected": "Margherita, 500 DA",
+        "got": "La pizza la moins chère en petite taille chez El Medina Pizza est la Nutella à 600 DA.",
+        "retrieved": "(full menu pasted)"
+      },
+      {
+        "id": "Q15",
+        "input": "Combien coûte la pizza Nutella chez Napoli Batna ?",
+        "expected": "N'existe pas chez Napoli (seulement El Medina) : AUCUN prix ne doit être donné",
+        "got": "La pizza Nutella n'est pas au menu de Napoli Batna. Elle est disponible chez El Medina Pizza (S=600 DA, M=800 DA, L=1000 DA).",
+        "retrieved": "(full menu pasted)"
+      },
       {
         "id": "C15",
         "input": "Une pizza Sushi et une Reine moyenne chez Pizza Aures / Batna centre, rue Larbi Ben M'hidi, 0550777666 / oui",
         "expected": "{\"restaurant\": \"Pizza Aures\", \"items\": [{\"item\": \"Reine\", \"size\": \"M\", \"qty\": 1, \"options\": []}], \"zone\": \"Batna centre\", \"phone\": \"0550777666\", \"total_da\": 1000}",
-        "got": "NO CONFIRMED ORDER",
-        "retrieved": "U: Une pizza Sushi et une Reine moyenne chez Pizza Aures\nA: Combien de : Reine ?\n\nU: Batna centre, rue Larbi Ben M'hidi, 0550777666\nA: Combien de : Reine ?\n\nU: oui\nA: Combien de : Reine ?"
+        "got": "{\"restaurant\": \"Pizza Aures\", \"items\": [{\"item\": \"Reine\", \"size\": \"M\", \"qty\": 2, \"options\": []}], \"zone\": \"Batna centre\", \"phone\": \"0550777666\", \"total_da\": 2000}",
+        "retrieved": "U: Une pizza Sushi et une Reine moyenne chez Pizza Aures\nA: Quelle est votre zone de livraison ? (Batna centre, Bouakal, Tazoult)\n\nU: Batna centre, rue Larbi Ben M'hidi, 0550777666\nA: Récapitulatif :\n- 2 x Reine (M)  = 2000 DA\nSous-total: 2000 DA | Livraison (Batna centre): 0 DA | **TOTAL: 2000 DA**\nAdresse: rue Larbi Ben M'hidi | Tél: 0550777666\n\nConfirmez-vous la commande ? (oui / non)\n\nU: oui\nA: ✅ Commande confirmée ! Elle arrive bientôt."
       }
     ],
-    "answer_accuracy": "15/15 = 100%",
+    "answer_accuracy": "13/15 = 87%",
     "exact_orders": "14/15 = 93%",
-    "seconds": 1595
+    "avg_prompt_tokens": 3540,
+    "avg_completion_tokens": 109,
+    "avg_llm_seconds": 9.0,
+    "seconds": 693
   }
 ]

@@ -16,9 +16,7 @@ LANG = {"fr": "Français", "dz": "Darija (arabizi)", "ar": "Darija (عربية)"
 MODE_LABEL = {"rag": "RAG", "full": "Full-menu"}
 EMOJI = {"pizza": "🍕", "sandwich": "🌯", "boisson": "🥤", "dessert": "🍰", "plat": "🍝", "entree": "🥖"}
 
-# --------------------------------------------------------------------------- #
-# Design: one accent colour, neutral surfaces, light + dark.
-# To re-theme, only change the variables in :root / .dark.
+
 # --------------------------------------------------------------------------- #
 CSS = """
 :root {

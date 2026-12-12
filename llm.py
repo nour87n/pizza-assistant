@@ -24,14 +24,10 @@ from openai import (
 load_dotenv()
 
 BASE = os.getenv("LLM_BASE_URL", "https://api.groq.com/openai/v1")
-MODEL = os.getenv("LLM_MODEL", "llama-3.3-70b-versatile")
+MODEL = os.getenv("LLM_MODEL", "qwen/qwen3.8-27b")
 API_KEY = os.getenv("LLM_API_KEY") or os.getenv("GROQ_API_KEY", "none")
 
-# Optional FreeLLMAPI router. Remove FREELLMAPI_KEY from .env to switch back.
-if os.getenv("FREELLMAPI_KEY"):
-    BASE = os.getenv("FREELLMAPI_BASE_URL", "http://127.0.0.1:31415/v1")
-    API_KEY = os.getenv("FREELLMAPI_KEY")
-    MODEL = os.getenv("FREELLMAPI_MODEL", "auto")
+
 
 TIMEOUT = float(os.getenv("LLM_TIMEOUT", "90"))
 MAX_TRANSIENT_RETRIES = 3

@@ -4,3 +4,7 @@ __pycache__/
 orders.jsonl
 .venv/
 credentials.json
+ARCHITECTURE.md
+CODE_WALKTHROUGH.md
+GENERATIVE_AI_CONCEPTS.md
+

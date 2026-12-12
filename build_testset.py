@@ -47,7 +47,7 @@ C = [
 ]
 out = {"questions": [dict(id=i, lang=l, question=q, expected=e, keys=k, no_price=np) for i, l, q, e, k, np in Q],
        "orders": [dict(id=i, lang=l, has_modification=m, turns=t, expected=ticket(r, it, z, p)) for i, l, m, r, t, it, z, p in C]}
-with open("tests/testset.json", "w", encoding="utf-8") as f:
+with open("tests/testset.json", "w", encoding="utf-8", newline="\n") as f:
     json.dump(out, f, ensure_ascii=False, indent=1)
 print(len(Q), "questions,", len(C), "orders,", sum(c[2] for c in C), "with modification")
 for o in out["orders"]: print(o["id"], o["expected"]["total_da"], end=" | ")

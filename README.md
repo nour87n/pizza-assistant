@@ -5,6 +5,7 @@ A multilingual AI assistant that answers questions about pizza menus and helps c
 
 The assistant supports French, Algerian Darija (Arabizi and Arabic script), and mixed languages.
 
+
 ## 1. Project Idea
 
 The project combines an LLM with Python to provide a reliable pizza ordering experience.
@@ -93,3 +94,7 @@ The main idea behind this project is:
 **The LLM understands the customer, but Python controls the order.**
 
 This separation makes the application more reliable and prevents the model from inventing products, prices, or order totals.
+
+## AI Assistance Disclosure
+
+AI tools (Claude , chatGPT) were used as assistants during the development of this project to help with code explanations, debugging, troubleshooting, and improving documentation. The project implementation, testing, evaluation, and final decisions were reviewed and validated by the student.

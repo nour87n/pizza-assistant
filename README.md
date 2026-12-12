@@ -1,142 +1,95 @@
-# Pizza Ordering Assistant — Batna
 
-A Generative AI mini-project that helps customers ask questions about restaurant menus and place delivery orders through a conversational assistant.
+# Pizza Ordering Assistant – Batna
 
-The assistant supports **French, Algerian Darija (Arabizi and Arabic script), and mixed messages**.
+A multilingual AI assistant that answers questions about pizza menus and helps customers place delivery orders for three fictional pizzerias in Batna.
 
-The project covers three fictional pizzerias in Batna.
+The assistant supports French, Algerian Darija (Arabizi and Arabic script), and mixed languages.
 
-## 1. Main Features
+## 1. Project Idea
 
-- **LLM integration:** Understands customer messages and generates structured JSON actions.
-- **Prompt Engineering:** Uses instructions and constraints to guide the AI.
-- **RAG:** Retrieves relevant menu information to answer customer questions.
-- **Multilingual support:** Handles French, Darija and Arabic.
-- **Order Management:** Supports adding, removing and modifying pizzas.
-- **Validation:** Checks menu items, quantities, sizes, ingredients and customer information.
-- **Price Protection:** Prevents unsupported prices from being sent to customers.
-- **Order Confirmation:** Generates a validated JSON ticket with an exact total.
-- **Evaluation:** Tests answer accuracy, order correctness and invented prices.
+The project combines an LLM with Python to provide a reliable pizza ordering experience.
 
-**Main design principle:** The LLM understands the customer and proposes actions. Python validates orders, manages the basket, calculates prices and handles confirmation.
+- **LLM:** Understands customer messages and generates actions in JSON format.
+- **Python:** Validates actions, manages orders, calculates prices, and handles confirmations.
 
-## 2. How It Works
+The LLM does not calculate prices or confirm orders. These tasks are handled by Python to ensure accuracy.
 
-```text
-Customer Message
-       |
-       v
-Language Detection
-       |
-       v
-Menu Retrieval (RAG)
-       |
-       v
-LLM Processing
-       |
-       v
-JSON Action
-       |
-       v
-Python Validation
-       |
-       v
-Basket Update & Price Calculation
-       |
-       v
-Order Recap & Confirmation
-       |
-       v
-Validated Order Saved
-```
+## 2. Main Features
 
-The project includes two modes:
+- **LLM Integration:** Uses Groq API to process customer requests.
+- **Prompt Engineering:** Guides the model using clear instructions and rules.
+- **RAG:** Retrieves relevant information from restaurant menus.
+- **Structured Output:** The model generates JSON actions that Python validates.
+- **Order Management:** Customers can add, remove, or modify items.
+- **Multilingual Support:** French, Darija, and Arabic.
+- **Order Validation:** Checks products, quantities, phone numbers, and delivery zones.
+- **Price Accuracy:** Python calculates all prices and totals.
+- **Model Comparison:** Compares two Groq models using the same questions.
+- **Evaluation:** Measures accuracy, response time, token usage, and order correctness.
 
-- **RAG:** Retrieves only relevant menu information.
-- **Full Menu:** Sends the complete restaurant menus to the LLM.
+## 3. How Does It Work?
 
-Both modes are compared during evaluation.
+1. The customer sends a message.
+2. RAG retrieves relevant menu information.
+3. The LLM understands the request and generates a JSON action.
+4. Python validates the action and updates the order.
+5. Python calculates prices and checks whether information is missing.
+6. The assistant responds to the customer or confirms the order.
 
-## 3. Technologies Used
+## 4. Technologies Used
 
 | Technology | Purpose |
 |---|---|
-| Python | Main application logic |
-| Groq / Llama | Language model inference |
-| Sentence Transformers | Text embeddings |
+| Python | Main programming language |
+| Groq API | LLM integration |
+| Sentence Transformers | Embeddings for RAG |
 | NumPy | Similarity calculations |
 | Pydantic | Data and order validation |
-| Gradio | Chat interface |
-| Google Sheets | Optional order storage |
+| Gradio | User interface |
 
-## 4. Project Structure
+## 5. Models
 
-| File | Description |
-|---|---|
-| `app.py` | Gradio interface |
-| `assistant.py` | Main assistant pipeline |
-| `llm.py` | LLM API communication |
-| `prompts.py` | AI instructions and JSON format |
-| `retriever.py` | RAG and menu retrieval |
-| `menus.py` | Restaurant menus and prices |
-| `order.py` | Order management, validation and calculations |
-| `normalize.py` | Darija text normalization |
-| `i18n.py` | Language detection and translations |
-| `evaluate.py` | Performance evaluation |
-| `tests/` | Test cases and evaluation results |
+The project uses two Groq models for comparison:
 
-## 5. Installation & Execution
+- **Main Model:** `qwen/qwen3.8-27b`
+- **Comparison Model:** `openai/gpt-oss-120b`
 
-Requirements: Python 3.10+
+Both models are evaluated using the same questions and conditions to compare their performance.
 
-```bash
-python -m venv .venv
-pip install -r requirements.txt
-```
+## 6. Evaluation
 
-Create a `.env` file in the project root:
+The project uses a test set of 30 cases:
 
-```ini
-LLM_API_KEY=your_groq_api_key
-LLM_MODEL=qwen/qwen3.8-27b
-```
+- 15 menu-related questions.
+- 15 ordering conversations.
 
-Run the application:
-
-```bash
-python app.py
-```
-
-## 6. Testing & Evaluation
-
-Run the unit tests:
-
-```bash
-python tests/test_order.py
-```
-
-Run the evaluation:
-
-```bash
-python evaluate.py --mode both --k 6 --sleep 2
-```
-
-The evaluation uses a 30-case test set:
-
-- 15 menu questions.
-- 15 order conversations, including modifications.
-
-The main evaluation metrics are:
+The evaluation measures:
 
 - Answer accuracy.
-- Exact order accuracy.
-- Invented prices.
-- Token usage and response time.
+- Order correctness.
+- Incorrect or invented prices.
+- Response time.
+- Token usage.
 
-Results are available in `tests/results.json`.
+It also compares two approaches:
 
+- **RAG Mode:** Sends only relevant menu information to the model.
+- **Full Menu Mode:** Sends the complete restaurant menus.
 
+## 7. Generative AI Concepts Demonstrated
 
-## 7. AI Assistance
+- LLM Integration
+- Prompt Engineering
+- Retrieval-Augmented Generation (RAG)
+- Embeddings and Similarity Search
+- Structured JSON Output
+- Data Validation with Python
+- Model Evaluation and Comparison
 
-The project was developed with the assistance of AI tool (Claude ) Design decisions, code changes and results were reviewed by the student.
+## 8. Main Design Principle
+
+The main idea behind this project is:
+
+**The LLM understands the customer, but Python controls the order.**
+
+This separation makes the application more reliable and prevents the model from inventing products, prices, or order totals.

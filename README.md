@@ -1,41 +1,142 @@
-# Pizza ordering assistant (Batna) — Generative AI mini-project
+# Pizza Ordering Assistant — Batna
 
-Hybrid design: **LLM understands** (JSON action) · **Python decides** (validation, slot filling, price, confirmation).
+A Generative AI mini-project that helps customers ask questions about restaurant menus and place delivery orders through a conversational assistant.
 
-## Run (4 commands)
+The assistant supports **French, Algerian Darija (Arabizi and Arabic script), and mixed messages**.
 
-    pip install -r requirements.txt
-    export LLM_API_KEY=...            # free Groq key (or run Ollama: LLM_BASE_URL=http://localhost:11434/v1 LLM_MODEL=qwen2.5:7b)
-    python app.py                     # demo UI
-    python evaluate.py --mode both     # measures rag vs full-menu on tests/testset.json
+The project covers three fictional pizzerias in Batna.
 
-## AI-assistance declaration
+## 1. Main Features
 
-Code written with help of an AI assistant (Claude)
+- **LLM integration:** Understands customer messages and generates structured JSON actions.
+- **Prompt Engineering:** Uses instructions and constraints to guide the AI.
+- **RAG:** Retrieves relevant menu information to answer customer questions.
+- **Multilingual support:** Handles French, Darija and Arabic.
+- **Order Management:** Supports adding, removing and modifying pizzas.
+- **Validation:** Checks menu items, quantities, sizes, ingredients and customer information.
+- **Price Protection:** Prevents unsupported prices from being sent to customers.
+- **Order Confirmation:** Generates a validated JSON ticket with an exact total.
+- **Evaluation:** Tests answer accuracy, order correctness and invented prices.
 
-## Files
+**Main design principle:** The LLM understands the customer and proposes actions. Python validates orders, manages the basket, calculates prices and handles confirmation.
 
-menus.py (corpus) · normalize.py (darja lexicon) · retriever.py (RAG) · order.py (schema, validation, price) · assistant.py (pipeline) · app.py (Gradio)
+## 2. How It Works
 
-## Languages (requirement 7)
+```text
+Customer Message
+       |
+       v
+Language Detection
+       |
+       v
+Menu Retrieval (RAG)
+       |
+       v
+LLM Processing
+       |
+       v
+JSON Action
+       |
+       v
+Python Validation
+       |
+       v
+Basket Update & Price Calculation
+       |
+       v
+Order Recap & Confirmation
+       |
+       v
+Validated Order Saved
+```
 
-`i18n.py`: rule-based language detection (Arabic script > arabizi > French, so mixed messages work) + reply templates fr / dz (arabizi) / ar (Arabic script).
+The project includes two modes:
 
-## Test set (tests/testset.json)
+- **RAG:** Retrieves only relevant menu information.
+- **Full Menu:** Sends the complete restaurant menus to the LLM.
 
-30 cases written BEFORE running the system: 15 menu questions (fr/darja/Arabic script/mixed, 1 unanswerable) + 15 scripted order conversations (7 with a modification).
-`python build_testset.py` regenerates it; expected totals are computed from the raw menu, independently of the system.
-Metrics: answer accuracy (all expected facts present), exact orders (restaurant+items+sizes+qty+options+zone+phone+total identical), invented prices (raw LLM vs shipped after the guard).
+Both modes are compared during evaluation.
 
-## Requirement checklist (2.1)
+## 3. Technologies Used
 
-1 RAG over 3 restaurants incl. promotions (retriever.py, menus.py) · 2 slot filling: restaurant, items, size, QUANTITY, zone, address, phone (order.missing) ·
-3 modifications: set_qty / set_size / set_options / remove (order.apply) · 4 Pydantic `Line` (validate_assignment) + `Ticket` schema, unknown item refused ·
-5 totals only in order.py · 6 recap + explicit yes/no decided by Python rules (assistant.step) · 7 i18n.py (fr / arabizi / Arabic script / mixed)
+| Technology | Purpose |
+|---|---|
+| Python | Main application logic |
+| Groq / Llama | Language model inference |
+| Sentence Transformers | Text embeddings |
+| NumPy | Similarity calculations |
+| Pydantic | Data and order validation |
+| Gradio | Chat interface |
+| Google Sheets | Optional order storage |
 
-## Groq setup (free API)
+## 4. Project Structure
 
-1. Create a key at https://console.groq.com/keys 2. `export LLM_API_KEY=gsk_...` (Windows: `set LLM_API_KEY=gsk_...`)
-2. # `python app.py` 4. `python evaluate.py --mode both --sleep 2` (model: `export LLM_MODEL=llama-3.1-8b-instant` to compare two models = bonus)
+| File | Description |
+|---|---|
+| `app.py` | Gradio interface |
+| `assistant.py` | Main assistant pipeline |
+| `llm.py` | LLM API communication |
+| `prompts.py` | AI instructions and JSON format |
+| `retriever.py` | RAG and menu retrieval |
+| `menus.py` | Restaurant menus and prices |
+| `order.py` | Order management, validation and calculations |
+| `normalize.py` | Darija text normalization |
+| `i18n.py` | Language detection and translations |
+| `evaluate.py` | Performance evaluation |
+| `tests/` | Test cases and evaluation results |
 
-# pizza-assistant
+## 5. Installation & Execution
+
+Requirements: Python 3.10+
+
+```bash
+python -m venv .venv
+pip install -r requirements.txt
+```
+
+Create a `.env` file in the project root:
+
+```ini
+LLM_API_KEY=your_groq_api_key
+LLM_MODEL=qwen/qwen3.8-27b
+```
+
+Run the application:
+
+```bash
+python app.py
+```
+
+## 6. Testing & Evaluation
+
+Run the unit tests:
+
+```bash
+python tests/test_order.py
+```
+
+Run the evaluation:
+
+```bash
+python evaluate.py --mode both --k 6 --sleep 2
+```
+
+The evaluation uses a 30-case test set:
+
+- 15 menu questions.
+- 15 order conversations, including modifications.
+
+The main evaluation metrics are:
+
+- Answer accuracy.
+- Exact order accuracy.
+- Invented prices.
+- Token usage and response time.
+
+Results are available in `tests/results.json`.
+
+
+
+## 7. AI Assistance
+
+The project was developed with the assistance of AI tool (Claude ) Design decisions, code changes and results were reviewed by the student.

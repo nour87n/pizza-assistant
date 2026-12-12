@@ -5,6 +5,25 @@ A multilingual AI assistant that answers questions about pizza menus and helps c
 
 The assistant supports French, Algerian Darija (Arabizi and Arabic script), and mixed languages.
 
+## Installation and launch (4 commands)
+
+```bash
+git clone https://github.com/nour87n/pizzaassistant.git && cd pizzaassistant
+pip install -r requirements.txt
+cp .env.example .env        # Windows: copy .env.example .env
+python app.py
+```
+
+Before the last command, open the file `.env` and paste your own key:
+
+```
+LLM_API_KEY=gsk_your_key_here
+LLM_MODEL=llama-3.3-70b-versatile
+```
+
+Then open **http://127.0.0.1:7860** in your browser.
+(`LLM_MODEL` can be any chat model available on your Groq account, for example
+`openai/gpt-oss-120b`. Check the exact names in the Groq console.)
 
 ## 1. Project Idea
 
@@ -95,6 +114,6 @@ The main idea behind this project is:
 
 This separation makes the application more reliable and prevents the model from inventing products, prices, or order totals.
 
-## AI Assistance Disclosure
+## 9. AI Assistance Disclosure
 
 AI tools (Claude , chatGPT) were used as assistants during the development of this project to help with code explanations, debugging, troubleshooting, and improving documentation. The project implementation, testing, evaluation, and final decisions were reviewed and validated by the student.
